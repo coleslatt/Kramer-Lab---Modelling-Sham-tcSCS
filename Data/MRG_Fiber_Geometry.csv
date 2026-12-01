@@ -1,0 +1,4 @@
+Neuron_Model,Axon_Diameter_um,Node_Node_Separation_um,Myelin_Lamellae,Node_Length_um,Node_Diameter_um,MYSA_Length_um,MYSA_Diameter_um,MYSA_Periaxonal_Space_um,FLUT_Length_um,FLUT_Diameter_um,FLUT_Periaxonal_Space_um,STIN_Length_um,STIN_Diameter_um,STIN_Periaxonal_Space_um
+Sensory MRG,10,1087.3,119,1,3.3006,3,3.3466,0.002,45.401,6.9796,0.004,164.916,6.9796,0.004
+Sensory MRG,15,1480.31,145,1,5.0251,3,5.1101,0.002,58.3065,11.4246,0.004,226.117,11.4246,0.004
+Sensory MRG,20,1759.16,164,1,6.7496,3,6.8736,0.002,71.212,15.8696,0.004,268.29,15.8696,0.004
