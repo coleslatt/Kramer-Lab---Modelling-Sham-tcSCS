@@ -1,0 +1,136 @@
+{
+ "Normal": {
+  "DV-U": {
+   "REZ": 183,
+   "Root": 2,
+   "DRG": 3,
+   "Periphery": 22,
+   "end": 4,
+   "n": 210
+  },
+  "DV-PU": {
+   "REZ": 182,
+   "Root": 0,
+   "DRG": 2,
+   "Periphery": 26,
+   "end": 5,
+   "n": 210
+  },
+  "DV-I": {
+   "REZ": 184,
+   "Root": 2,
+   "DRG": 4,
+   "Periphery": 20,
+   "end": 0,
+   "n": 210
+  },
+  "DV-PI": {
+   "REZ": 181,
+   "Root": 0,
+   "DRG": 3,
+   "Periphery": 26,
+   "end": 1,
+   "n": 210
+  },
+  "DM-C": {
+   "REZ": 184,
+   "Root": 2,
+   "DRG": 4,
+   "Periphery": 20,
+   "end": 0,
+   "n": 210
+  },
+  "DM-R": {
+   "REZ": 177,
+   "Root": 10,
+   "DRG": 7,
+   "Periphery": 16,
+   "end": 1,
+   "n": 210
+  },
+  "DO-I": {
+   "REZ": 178,
+   "Root": 1,
+   "DRG": 0,
+   "Periphery": 31,
+   "end": 2,
+   "n": 210
+  },
+  "DO-C": {
+   "REZ": 182,
+   "Root": 1,
+   "DRG": 2,
+   "Periphery": 25,
+   "end": 1,
+   "n": 210
+  },
+  "DH-C": {
+   "REZ": 2,
+   "Root": 149,
+   "DRG": 11,
+   "Periphery": 48,
+   "end": 3,
+   "n": 210
+  }
+ },
+ "Reversed": {
+  "DV-U": {
+   "REZ": 2,
+   "Root": 127,
+   "DRG": 21,
+   "Periphery": 60,
+   "end": 6,
+   "n": 210
+  },
+  "DV-PU": null,
+  "DV-I": {
+   "REZ": 4,
+   "Root": 88,
+   "DRG": 17,
+   "Periphery": 101,
+   "end": 13,
+   "n": 210
+  },
+  "DV-PI": {
+   "REZ": 5,
+   "Root": 50,
+   "DRG": 34,
+   "Periphery": 121,
+   "end": 13,
+   "n": 210
+  },
+  "DM-C": {
+   "REZ": 6,
+   "Root": 165,
+   "DRG": 12,
+   "Periphery": 27,
+   "end": 3,
+   "n": 210
+  },
+  "DM-R": {
+   "REZ": 11,
+   "Root": 149,
+   "DRG": 12,
+   "Periphery": 38,
+   "end": 1,
+   "n": 210
+  },
+  "DO-I": {
+   "REZ": 7,
+   "Root": 17,
+   "DRG": 46,
+   "Periphery": 140,
+   "end": 15,
+   "n": 210
+  },
+  "DO-C": null,
+  "DH-C": {
+   "REZ": 196,
+   "Root": 2,
+   "DRG": 4,
+   "Periphery": 8,
+   "end": 0,
+   "n": 210
+  }
+ }
+}

@@ -1,0 +1,136 @@
+{
+ "Normal": {
+  "DV-U": {
+   "REZ": 178,
+   "Root": 1,
+   "DRG level (motor)": 0,
+   "Periphery": 27,
+   "end": 5,
+   "n": 206
+  },
+  "DV-PU": {
+   "REZ": 178,
+   "Root": 0,
+   "DRG level (motor)": 0,
+   "Periphery": 28,
+   "end": 5,
+   "n": 206
+  },
+  "DV-I": {
+   "REZ": 176,
+   "Root": 1,
+   "DRG level (motor)": 0,
+   "Periphery": 29,
+   "end": 1,
+   "n": 206
+  },
+  "DV-PI": {
+   "REZ": 175,
+   "Root": 1,
+   "DRG level (motor)": 0,
+   "Periphery": 30,
+   "end": 1,
+   "n": 206
+  },
+  "DM-C": {
+   "REZ": 178,
+   "Root": 2,
+   "DRG level (motor)": 0,
+   "Periphery": 26,
+   "end": 0,
+   "n": 206
+  },
+  "DM-R": {
+   "REZ": 182,
+   "Root": 8,
+   "DRG level (motor)": 0,
+   "Periphery": 16,
+   "end": 1,
+   "n": 206
+  },
+  "DO-I": {
+   "REZ": 174,
+   "Root": 1,
+   "DRG level (motor)": 0,
+   "Periphery": 31,
+   "end": 2,
+   "n": 206
+  },
+  "DO-C": {
+   "REZ": 179,
+   "Root": 2,
+   "DRG level (motor)": 0,
+   "Periphery": 25,
+   "end": 1,
+   "n": 206
+  },
+  "DH-C": {
+   "REZ": 2,
+   "Root": 160,
+   "DRG level (motor)": 0,
+   "Periphery": 44,
+   "end": 2,
+   "n": 206
+  }
+ },
+ "Reversed": {
+  "DV-U": {
+   "REZ": 10,
+   "Root": 116,
+   "DRG level (motor)": 27,
+   "Periphery": 53,
+   "end": 5,
+   "n": 206
+  },
+  "DV-PU": null,
+  "DV-I": {
+   "REZ": 16,
+   "Root": 84,
+   "DRG level (motor)": 13,
+   "Periphery": 93,
+   "end": 11,
+   "n": 206
+  },
+  "DV-PI": {
+   "REZ": 17,
+   "Root": 58,
+   "DRG level (motor)": 26,
+   "Periphery": 105,
+   "end": 11,
+   "n": 206
+  },
+  "DM-C": {
+   "REZ": 19,
+   "Root": 151,
+   "DRG level (motor)": 0,
+   "Periphery": 36,
+   "end": 2,
+   "n": 206
+  },
+  "DM-R": {
+   "REZ": 13,
+   "Root": 160,
+   "DRG level (motor)": 0,
+   "Periphery": 33,
+   "end": 1,
+   "n": 206
+  },
+  "DO-I": {
+   "REZ": 13,
+   "Root": 6,
+   "DRG level (motor)": 56,
+   "Periphery": 131,
+   "end": 11,
+   "n": 206
+  },
+  "DO-C": null,
+  "DH-C": {
+   "REZ": 184,
+   "Root": 6,
+   "DRG level (motor)": 0,
+   "Periphery": 16,
+   "end": 0,
+   "n": 206
+  }
+ }
+}
