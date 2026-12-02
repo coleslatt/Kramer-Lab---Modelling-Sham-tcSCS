@@ -1,0 +1,65 @@
+Config,Fibre_Kind,Modality,REZ,Root,DRG,DRG level (motor),Periphery,Unknown,At_Fibre_End,Total
+DH-C,dorsal,Sensory,4,0,33,0,146,0,8,183
+DH-C,root,Motor,0,447,0,0,0,0,0,447
+DH-C,root,Sensory,0,447,0,0,0,0,0,447
+DH-C,ventral,Motor,14,42,0,0,115,0,7,171
+DH-C - Reversed,dorsal,Sensory,139,8,12,0,24,0,0,183
+DH-C - Reversed,root,Motor,447,0,0,0,0,0,0,447
+DH-C - Reversed,root,Sensory,447,0,0,0,0,0,0,447
+DH-C - Reversed,ventral,Motor,104,19,0,0,48,0,0,171
+DM-C,dorsal,Sensory,107,6,12,0,58,0,0,183
+DM-C,root,Motor,447,0,0,0,0,0,0,447
+DM-C,root,Sensory,447,0,0,0,0,0,0,447
+DM-C,ventral,Motor,87,5,0,0,79,0,0,171
+DM-C - Reversed,dorsal,Sensory,21,44,38,0,80,0,8,183
+DM-C - Reversed,root,Motor,0,447,0,0,0,0,0,447
+DM-C - Reversed,root,Sensory,0,447,0,0,0,0,0,447
+DM-C - Reversed,ventral,Motor,48,11,0,0,112,0,6,171
+DM-R,dorsal,Sensory,84,34,22,0,43,0,3,183
+DM-R,root,Motor,447,0,0,0,0,0,0,447
+DM-R,root,Sensory,447,0,0,0,0,0,0,447
+DM-R,ventral,Motor,100,30,0,0,41,0,3,171
+DM-R - Reversed,dorsal,Sensory,31,4,36,0,112,0,3,183
+DM-R - Reversed,root,Motor,0,447,0,0,0,0,0,447
+DM-R - Reversed,root,Sensory,0,447,0,0,0,0,0,447
+DM-R - Reversed,ventral,Motor,39,33,0,0,99,0,3,171
+DO-C,dorsal,Sensory,99,3,5,0,76,0,2,183
+DO-C,root,Motor,447,0,0,0,0,0,0,447
+DO-C,root,Sensory,447,0,0,0,0,0,0,447
+DO-C,ventral,Motor,92,5,0,0,74,0,2,171
+DO-I,dorsal,Sensory,87,2,0,0,94,0,6,183
+DO-I,root,Motor,447,0,0,0,0,0,0,447
+DO-I,root,Sensory,447,0,0,0,0,0,0,447
+DO-I,ventral,Motor,76,1,0,0,94,0,7,171
+DO-I - Reversed,dorsal,Sensory,22,8,4,0,149,0,33,183
+DO-I - Reversed,root,Motor,0,31,0,131,285,0,12,447
+DO-I - Reversed,root,Sensory,0,33,129,0,285,0,12,447
+DO-I - Reversed,ventral,Motor,36,10,0,0,125,0,22,171
+DV-I,dorsal,Sensory,106,5,12,0,60,0,1,183
+DV-I,root,Motor,447,0,0,0,0,0,0,447
+DV-I,root,Sensory,447,0,0,0,0,0,0,447
+DV-I,ventral,Motor,81,2,0,0,88,0,3,171
+DV-I - Reversed,dorsal,Sensory,12,8,16,0,147,0,29,183
+DV-I - Reversed,root,Motor,0,210,0,51,186,0,12,447
+DV-I - Reversed,root,Sensory,0,220,52,0,175,0,12,447
+DV-I - Reversed,ventral,Motor,38,32,0,0,101,0,21,171
+DV-PI,dorsal,Sensory,97,2,6,0,78,0,3,183
+DV-PI,root,Motor,447,0,0,0,0,0,0,447
+DV-PI,root,Sensory,447,0,0,0,0,0,0,447
+DV-PI,ventral,Motor,78,1,0,0,92,0,4,171
+DV-PI - Reversed,dorsal,Sensory,17,11,11,0,144,0,28,183
+DV-PI - Reversed,root,Motor,0,131,0,73,243,0,12,447
+DV-PI - Reversed,root,Sensory,0,131,68,0,248,0,12,447
+DV-PI - Reversed,ventral,Motor,46,27,0,0,98,0,21,171
+DV-PU,dorsal,Sensory,102,1,4,0,76,0,13,183
+DV-PU,root,Motor,447,0,0,0,0,0,0,447
+DV-PU,root,Sensory,447,0,0,0,0,0,0,447
+DV-PU,ventral,Motor,87,1,0,0,83,0,13,171
+DV-U,dorsal,Sensory,104,4,9,0,66,0,12,183
+DV-U,root,Motor,447,0,0,0,0,0,0,447
+DV-U,root,Sensory,447,0,0,0,0,0,0,447
+DV-U,ventral,Motor,89,2,0,0,80,0,12,171
+DV-U - Reversed,dorsal,Sensory,4,14,28,0,137,0,21,183
+DV-U - Reversed,root,Motor,0,346,0,66,35,0,0,447
+DV-U - Reversed,root,Sensory,0,364,50,0,33,0,0,447
+DV-U - Reversed,ventral,Motor,32,39,0,0,100,0,15,171
