@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>tSCS Spike Initiation Sites</title>
+<!-- Sensory/Motor switch added 2026-12-01 -->
+
+<style>
+/* Layout: one column, title + legend row, two stacked chart panels (Normal, Reversed), table below. */
+:root {
+  --surface: #fcfcfb; --plane: #f9f9f7; --ink: #0b0b0b; --ink-2: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --ring: rgba(11,11,11,0.10);
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --hatch: #8a5e00;
+  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --surface: #1a1a19; --plane: #0d0d0d; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,0.10);
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --hatch: #5a3d00; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --surface: #1a1a19; --plane: #0d0d0d; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,0.10);
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --hatch: #5a3d00; color-scheme: dark; }
+body { background: var(--plane); color: var(--ink); font-family: var(--font); }
+.wrap { max-width: 1100px; margin: 0 auto; padding-block: 24px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 16px; }
+h1 { font-size: 1.35rem; margin: 0; text-wrap: balance; }
+.sub { color: var(--ink-2); margin: 4px 0 0; max-width: 70ch; line-height: 1.45; }
+.bar-row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.9rem; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.toggle { display: inline-flex; border: 1px solid var(--ring); border-radius: 8px; overflow: hidden; }
+.toggle button { font: inherit; font-size: 0.85rem; padding: 6px 12px; border: 0; background: transparent; color: var(--ink-2); cursor: pointer; }
+.toggle button[aria-pressed="true"] { background: var(--surface); color: var(--ink); font-weight: 600; }
+.toggle button:focus-visible { outline: 2px solid var(--s1); outline-offset: -2px; }
+.panel { background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; padding: 14px 12px 6px; }
+.panel h2 { font-size: 1rem; margin: 0 0 4px 6px; }
+.chart { overflow-x: auto; }
+.chart svg { display: block; width: 100%; min-width: 640px; height: auto; }
+.legend svg { display: inline-block; flex: none; }
+svg text { fill: var(--muted); font-family: var(--font); font-size: 11px; }
+svg .cfg { fill: var(--ink); font-size: 12px; }
+svg .val { fill: var(--ink-2); font-size: 10px; }
+.tip { position: fixed; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--ring);
+  border-radius: 8px; padding: 8px 10px; font-size: 0.85rem; box-shadow: 0 4px 16px rgba(0,0,0,0.12); line-height: 1.4; }
+.tip b { font-variant-numeric: tabular-nums; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 0.88rem; background: var(--surface); }
+th, td { padding: 6px 10px; border-bottom: 1px solid var(--grid); text-align: right; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--ink-2); font-weight: 600; }
+.note { color: var(--muted); font-size: 0.85rem; line-height: 1.45; max-width: 80ch; }
+@media (prefers-reduced-motion: no-preference) { rect.bar { transition: opacity .12s; } }
+</style>
+
+<style>body{margin:0;font-size:14px}[hidden]{display:none!important}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="h1">Where spikes start: sensory fibres, 15 µm</h1>
+    <p class="sub" id="sub">Anatomical class of the spike initiation site for each sensory MRG fibre (15 µm, 210 per config), by electrode configuration. Normal and reversed polarity shown separately.</p>
+  </header>
+  <div class="bar-row">
+    <div class="legend" id="legend"></div>
+    <div class="toggle" role="group" aria-label="Fibre type">
+      <button id="btn-sens" aria-pressed="true">Sensory</button>
+      <button id="btn-mot" aria-pressed="false">Motor</button>
+    </div>
+    <div class="toggle" role="group" aria-label="Y axis">
+      <button id="btn-count" aria-pressed="true">Counts</button>
+      <button id="btn-pct" aria-pressed="false">% of 210</button>
+    </div>
+  </div>
+  <section class="panel"><h2>Normal polarity</h2><div class="chart" id="chart-Normal"></div></section>
+  <section class="panel"><h2>Reversed polarity</h2><div class="chart" id="chart-Reversed"></div></section>
+  <p class="note">REZ = within 3 mm of node[0] (root entry zone). DRG = inside the dorsal root ganglion swelling located on the nerve mesh, widened by one node spacing. Periphery = beyond the DRG. Hatched part of a Periphery bar = spikes at the fibre's last two nodes (cut end). DV-PU and DO-C have no reversed-polarity NEURON results yet. L3–S2 DRG positions mark where the root becomes the spinal nerve; the model shows a distinct ganglion there only at some levels.</p>
+  <div class="chart"><table id="tbl"></table></div>
+</div>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+// [REZ, Root, DRG or DRG level (motor), Periphery, of Periphery at fibre end]
+const SETS = {
+ Sensory: { n: 210, third: "DRG", data: {
+  Normal: { "DV-U":[183,2,3,22,4], "DV-PU":[182,0,2,26,5], "DV-I":[184,2,4,20,0], "DV-PI":[181,0,3,26,1],
+            "DM-C":[184,2,4,20,0], "DM-R":[177,10,7,16,1], "DO-I":[178,1,0,31,2], "DO-C":[182,1,2,25,1], "DH-C":[2,149,11,48,3] },
+  Reversed: { "DV-U":[2,127,21,60,6], "DV-PU":null, "DV-I":[4,88,17,101,13], "DV-PI":[5,50,34,121,13],
+            "DM-C":[6,165,12,27,3], "DM-R":[11,149,12,38,1], "DO-I":[7,17,46,140,15], "DO-C":null, "DH-C":[196,2,4,8,0] } } },
+ Motor: { n: 206, third: "DRG level (motor)", data: {
+  Normal: { "DV-U":[178,1,0,27,5], "DV-PU":[178,0,0,28,5], "DV-I":[176,1,0,29,1], "DV-PI":[175,1,0,30,1],
+            "DM-C":[178,2,0,26,0], "DM-R":[182,8,0,16,1], "DO-I":[174,1,0,31,2], "DO-C":[179,2,0,25,1], "DH-C":[2,160,0,44,2] },
+  Reversed: { "DV-U":[10,116,27,53,5], "DV-PU":null, "DV-I":[16,84,13,93,11], "DV-PI":[17,58,26,105,11],
+            "DM-C":[19,151,0,36,2], "DM-R":[13,160,0,33,1], "DO-I":[13,6,56,131,11], "DO-C":null, "DH-C":[184,6,0,16,0] } } }
+};
+let MOD = "Sensory", DATA = SETS.Sensory.data, N = 210;
+const CONFIGS = ["DV-U","DV-PU","DV-I","DV-PI","DM-C","DM-R","DO-I","DO-C","DH-C"];
+let CLASSES = ["REZ","Root","DRG","Periphery"];
+const VARS = ["--s1","--s2","--s3","--s4"];
+let pct = false;
+
+const legend = document.getElementById("legend");
+function drawLegend(){
+legend.innerHTML = CLASSES.map((c,i)=>`<span><i class="sw" style="background:var(${VARS[i]})"></i>${c}</span>`).join("")
+  + `<span><svg width="12" height="12" style="min-width:0"><defs><pattern id="lg" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="var(--s4)"/><line x1="0" y1="0" x2="0" y2="4" stroke="var(--hatch)" stroke-width="2"/></pattern></defs><rect width="12" height="12" rx="3" fill="url(#lg)"/></svg>of which at fibre end</span>`;
+}
+function setMod(m){
+  MOD = m; DATA = SETS[m].data; N = SETS[m].n; CLASSES = ["REZ","Root",SETS[m].third,"Periphery"];
+  document.getElementById("btn-sens").setAttribute("aria-pressed", String(m==="Sensory"));
+  document.getElementById("btn-mot").setAttribute("aria-pressed", String(m==="Motor"));
+  document.getElementById("btn-pct").textContent = `% of ${N}`;
+  document.getElementById("h1").textContent = `Where spikes start: ${m.toLowerCase()} fibres, 15 µm`;
+  document.getElementById("sub").textContent = `Anatomical class of the spike initiation site for each ${m.toLowerCase()} MRG fibre (15 µm, ${N} per config), by electrode configuration. Normal and reversed polarity shown separately.`
+    + (m==="Motor" ? " Motor fibres have no ganglion: “DRG level (motor)” is a motor fibre spiking where the combined L3–S2 root passes the DRG swelling." : "");
+  drawLegend(); render(); table();
+}
+
+const tip = document.getElementById("tip");
+function showTip(e, html){ tip.innerHTML = html; tip.hidden = false;
+  const x = Math.min(e.clientX + 14, window.innerWidth - tip.offsetWidth - 8);
+  const y = Math.max(8, e.clientY - tip.offsetHeight - 10); tip.style.left = x+"px"; tip.style.top = y+"px"; }
+
+function draw(pol){
+  const W = 1000, H = 300, L = 44, R = 8, T = 16, B = 30;
+  const pw = W-L-R, ph = H-T-B, gw = pw/CONFIGS.length, bw = gw*0.19, gap = 2;
+  const ymax = pct ? 100 : N, ticks = pct ? [0,25,50,75,100] : [0,50,100,150,200];
+  const y = v => T + ph - v/ymax*ph;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${pol} polarity bar chart">
+    <defs><pattern id="h-${pol}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="var(--hatch)" stroke-width="2"/></pattern></defs>`;
+  ticks.forEach(t=>{ s += `<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)" stroke-width="1"/>
+    <text x="${L-8}" y="${y(t)+4}" text-anchor="end">${t}${pct?"%":""}</text>`; });
+  CONFIGS.forEach((cfg,i)=>{
+    const cx = L + gw*(i+0.5), d = DATA[pol][cfg];
+    s += `<text class="cfg" x="${cx}" y="${H-10}" text-anchor="middle">${cfg}</text>`;
+    if(!d){ s += `<text x="${cx}" y="${y(0)-8}" text-anchor="middle">no reversed results</text>`; return; }
+    CLASSES.forEach((c,j)=>{
+      const raw = d[j], v = pct ? raw/N*100 : raw, x = cx + (j-2)*bw + gap/2, w = bw-gap;
+      const top = y(v), h = Math.max(0, y(0)-top), r = Math.min(4, h, w/2);
+      const path = h>0 ? `M${x},${y(0)} V${top+r} Q${x},${top} ${x+r},${top} H${x+w-r} Q${x+w},${top} ${x+w},${top+r} V${y(0)} Z` : "";
+      const end = c==="Periphery" ? d[4] : 0;
+      const label = `<b>${cfg}${pol==="Reversed"?" - Reversed":""}</b><br>${c}: <b>${raw}</b> of ${N} (${(raw/N*100).toFixed(1)}%)` + (end?`<br>${end} at the fibre end`:"");
+      if(path) s += `<path class="bar" d="${path}" fill="var(${VARS[j]})"/>`;
+      if(end){ const eh = (pct? end/N*100 : end)/ymax*ph; s += `<rect x="${x}" y="${y(0)-eh}" width="${w}" height="${eh}" fill="url(#h-${pol})"/>`; }
+      if(raw) s += `<text class="val" x="${x+w/2}" y="${top-4}" text-anchor="middle">${pct?Math.round(v)+"%":raw}</text>`;
+      s += `<rect class="hit" x="${x-1}" y="${T}" width="${w+2}" height="${ph}" fill="transparent" data-tip="${encodeURIComponent(label)}"/>`;
+    });
+  });
+  s += `<line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" stroke="var(--axis)" stroke-width="1"/></svg>`;
+  const el = document.getElementById("chart-"+pol); el.innerHTML = s;
+  el.querySelectorAll(".hit").forEach(h=>{
+    h.addEventListener("mousemove", e=>showTip(e, decodeURIComponent(h.dataset.tip)));
+    h.addEventListener("mouseleave", ()=>{ tip.hidden = true; });
+  });
+}
+function table(){
+  let t = `<thead><tr><th>Config</th><th>Polarity</th>${CLASSES.map(c=>`<th>${c}</th>`).join("")}<th>At fibre end</th></tr></thead><tbody>`;
+  ["Normal","Reversed"].forEach(p=>CONFIGS.forEach(c=>{ const d = DATA[p][c];
+    t += `<tr><td>${c}</td><td>${p}</td>` + (d ? d.map(v=>`<td>${v}</td>`).join("") : `<td colspan="5">no reversed results</td>`) + `</tr>`; }));
+  document.getElementById("tbl").innerHTML = t + "</tbody>";
+}
+function render(){ draw("Normal"); draw("Reversed"); }
+document.getElementById("btn-count").onclick = ()=>{ pct=false; setBtns(); render(); };
+document.getElementById("btn-pct").onclick = ()=>{ pct=true; setBtns(); render(); };
+function setBtns(){ document.getElementById("btn-count").setAttribute("aria-pressed", String(!pct));
+  document.getElementById("btn-pct").setAttribute("aria-pressed", String(pct)); }
+document.getElementById("btn-sens").onclick = ()=>setMod("Sensory");
+document.getElementById("btn-mot").onclick = ()=>setMod("Motor");
+setMod("Sensory");
+</script>
+
+</body>
+</html>
