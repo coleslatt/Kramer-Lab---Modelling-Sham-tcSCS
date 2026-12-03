@@ -1,7 +1,8 @@
 # Activating function along every fibre (`<config>_activating_function_15um.csv`)
 
-One CSV per electrode configuration (DV-I, DV-U, DV-PU, DV-PI, DM-R, DM-C), in
-`Data/<config>/`. Generated 2026-12-02 offline from the anisotropic EMLF results
+One CSV per electrode configuration (DV-I, DV-U, DV-PU, DV-PI, DM-R, DM-C,
+DO-I, DO-C, DH-C), in `Data/<config>/`. Generated 2026-12-02 (DO-I, DO-C, DH-C
+added 2026-12-03) offline from the anisotropic EMLF results
 (`<config> - Anisotropic Conductivity`) with `Functions/nerve_region_analysis.py`
 (`node_profiles`, diameter 15 um). Same 263 nerve paths as the dE/ds projections
 in the animations.
