@@ -1,0 +1,26 @@
+# Region analysis: depolarizing drive by nerve region, and spike direction
+
+Made with `Functions/nerve_region_analysis.py` (Sim4Life project folder), offline
+from the anisotropic EMLF results and the NEURON titration results, 2026-12-01.
+Method and decisions: `Functions/nerve_region_analysis_PLAN.md`; issues: Simulation
+Issues Log, Issues 6, 15, 16.
+
+| File | What it is |
+|---|---|
+| `region_boundaries.png` | The 263 nerve paths, each node coloured by region (A–G, anterior/posterior merged); dura boundary, knee (z = 0.50 m) and mid-thigh (z = 0.68 m) cut-offs, node[0] |
+| `region_heatmap_D15.png` | Depolarizing drive per region: median over the region's paths of each path's peak, V/m² at 100 mA, 15 µm node spacing, log scale 100–10,000 V/m² (= −40…0 dB re 1e4 V/m²), Normal and Reversed polarity |
+| `region_metrics.csv` | Per config × polarity × diameter (10/15/20 µm) × region: peak and median-of-path-peaks (dB and V/m²), mean depolarizing drive, fraction of nodes above −20 dB, path count, length. Cut-end node[0] values excluded |
+| `end_drive.csv` | Per path × config × polarity × diameter: drive at node[0] as a cut end and as a fibre bending into the cord, best interior drive, end-drive ratio R |
+| `start_regions_D15.png` | Where NEURON spikes start (15 µm fibres), share per region |
+| `propagation_classes.png` / `.csv` | Per NEURON fibre: start node and region, direction of the spike front (sensory: toward the cord = orthodromic; motor: toward the periphery = orthodromic), REZ-initiated category (start at node[0], presumed to enter the cord), one-sided block flags, threshold, R |
+
+**Drive:** f = (V[n−1] − 2V[n] + V[n+1]) / Δx² from the EMLF potential at the
+fibre's node positions (Δx = 1.087 / 1.480 / 1.759 mm for 10 / 15 / 20 µm), no
+smoothing, normalized to 100 mA; f > 0 depolarizes. Reversed = sign flip.
+Checked: 1/max(f) reproduces NEURON's lowest soleus threshold ratios between
+configurations within ~10% (Normal polarity).
+
+**Caveats:** the NEURON runs end at 6.01 ms, so spike direction is read from the
+spike front over the first ~26 cm; block detection (front stopping > 0.3 ms
+before the end of the run) is a first version. DV-PU and DO-C Reversed have no
+NEURON results yet.
