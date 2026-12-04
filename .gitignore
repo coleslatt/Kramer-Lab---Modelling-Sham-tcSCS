@@ -3,3 +3,8 @@
 /Figures/Figures_Old/
 /MEP Case Study/
 /Mask_Filter_J_Field/
+/Electrode Montage Vector Viewer Images/
+.ipynb_checkpoints/
+# notebooks: only the main Sim4Life guide notebook is published
+*.ipynb
+!/SIM4LIFE_Guide_Notebook.ipynb
