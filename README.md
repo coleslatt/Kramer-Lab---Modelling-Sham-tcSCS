@@ -30,7 +30,7 @@ root-muscle reflex thresholds from Thatcher et al. 2025.
 .
 ├── README.md                      this file
 ├── LICENSE                        MIT
-├── code/
+├── Code/
 │   ├── SIM4LIFE_Guide_Notebook.ipynb   main notebook: model setup, EMLF + NEURON
 │   │                                    simulations, extraction, analysis, figures,
 │   │                                    visualization (run inside Sim4Life's JupyterLab)
@@ -85,7 +85,7 @@ to get them (otherwise the files are small pointer stubs).
 ## Running the code
 
 The notebook runs inside Sim4Life 9.6's JupyterLab with the Sim4Life project
-open. `code/` is the working folder: the notebook imports `modules.*` and
+open. `Code/` is the working folder: the notebook imports `modules.*` and
 `Functions.*` from it, and its "VISUALIZATION STARTUP" cell adds `Functions/` to
 the import path. Some cells still contain absolute paths from the original
 machine; these are being changed to paths relative to the repository.

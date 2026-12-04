@@ -7,7 +7,7 @@
 .ipynb_checkpoints/
 # notebooks: only the main Sim4Life guide notebook is published
 *.ipynb
-!/code/SIM4LIFE_Guide_Notebook.ipynb
+!/Code/SIM4LIFE_Guide_Notebook.ipynb
 /Table of Material Value.xlsx
 __pycache__/
 /Sham_Trial_Data/
