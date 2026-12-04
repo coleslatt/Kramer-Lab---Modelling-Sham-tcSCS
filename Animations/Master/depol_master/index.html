@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" style="--w:720; --h:1127;">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tSCS depolarizing dE/ds: all configurations</title>
+<style>
+  :root { --bg:#262626; --panel:#3a3a3a; --text:#eee; --muted:#aaa; --accent:#8fd14f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:15px/1.4 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  header { padding:16px 20px 4px; }
+  h1 { margin:0; font-size:20px; font-weight:600; }
+  .sub { color:var(--muted); font-size:13px; }
+  .controls { position:sticky; top:0; z-index:2; background:var(--bg);
+              display:flex; align-items:center; gap:12px; padding:12px 20px; flex-wrap:wrap; }
+  button, select { background:#444; color:var(--text); border:1px solid #666; border-radius:6px;
+                   padding:6px 12px; font:inherit; cursor:pointer; }
+  button:hover, select:hover { border-color:#999; }
+  #play { min-width:86px; }
+  #slider { flex:1 1 260px; accent-color:var(--accent); height:28px; }
+  .num { display:flex; align-items:center; gap:6px; }
+  #num { width:84px; background:#1b1b1b; color:var(--text); border:1px solid #666; border-radius:6px;
+         padding:6px 8px; font:600 16px/1 inherit; text-align:right; }
+  .hint { color:var(--muted); font-size:12px; padding:0 20px 8px; }
+  .tog { display:flex; align-items:center; gap:6px; cursor:pointer; user-select:none; }
+  .tog input { width:18px; height:18px; accent-color:var(--accent); cursor:pointer; }
+  .stage { display:flex; gap:14px; padding:4px 20px 24px; align-items:flex-start; justify-content:center; }
+  .bar { flex:0 0 auto; padding-top:28px; font-size:11px; display:flex; flex-direction:column; gap:20px; }
+  .bartitle { font-weight:600; margin-bottom:8px; }
+  .bartitle small { font-weight:400; color:var(--muted); }
+  .barbody { position:relative; display:flex; height:min(28vh, 220px); }
+  .grad { width:14px; border:1px solid #000; }
+  .ticks { position:relative; width:36px; }
+  .ticks span { position:absolute; left:4px; transform:translateY(50%); white-space:nowrap; }
+  .ticks span::before { content:""; position:absolute; left:-4px; top:50%; width:4px; border-top:1px solid #ddd; }
+  .panels { display:flex; gap:10px; flex:0 1 auto; min-width:0; }
+  figure { margin:0; flex:1 1 0; min-width:0;
+           width:min(720px, calc((100vh - 200px) * 720 / 1127)); }
+  figcaption { font-weight:600; margin:0 0 6px; height:22px; }
+  figure img { display:block; width:100%; height:auto; aspect-ratio:720 / 1127;
+               background:var(--panel); border-radius:4px; }
+  @media (max-width:700px) { .controls, .stage, header, .hint { padding-left:12px; padding-right:12px; }
+                              .stage, .panels { flex-direction:column; align-items:stretch; }
+                              figure { width:100%; }
+                              .bar { display:none; } }
+
+  figure { width:min(calc(var(--w) * 1px), calc((100vh - 200px) * var(--w) / var(--h))); }
+  figure img { aspect-ratio:var(--w) / var(--h); }
+  #cfgsel { font-weight:600; }
+  header { position:relative; }
+  #loading { position:absolute; left:160px; top:20px; color:var(--accent); font-size:13px; }
+  @media (max-width:700px) { figure { width:100%; } }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="cfgtitle">DV-U</h1>
+  <div class="sub" id="cfgsub">Config: DV-U · Diameter: 15 µm</div>
+  <div id="loading"></div>
+</header>
+<div class="controls">
+  <label class="tog">Config <select id="cfgsel"><option value="DV-U">DV-U</option><option value="DV-PU">DV-PU</option><option value="DV-I">DV-I</option><option value="DV-PI">DV-PI</option><option value="DM-C">DM-C</option><option value="DM-R">DM-R</option><option value="DO-I">DO-I</option><option value="DO-C">DO-C</option><option value="DH-C">DH-C</option></select></label>
+  <button id="play" type="button">&#9654; Play</button>
+  <select id="speed" title="Playback speed">
+    <option value="10">10 mA/s</option>
+    <option value="25" selected>25 mA/s</option>
+    <option value="50">50 mA/s</option>
+    <option value="100">100 mA/s</option>
+  </select>
+  <input id="slider" type="range" min="0" max="500" step="1" value="0" aria-label="Current (mA)">
+  <label class="num"><input id="num" type="number" min="0" max="500" step="1" value="0"> mA</label>
+  <label class="tog">Polarity <select id="polarity"><option value="Normal">Normal</option><option value="Reversed">Reversed</option></select></label>
+  <label class="tog" id="togwrap"><input id="spheres" type="checkbox" checked> Hotspot spheres</label>
+</div>
+<div class="hint">Drag the slider or type a current (0&ndash;500 mA). Keys: &larr; / &rarr; step 1 mA,
+  Shift + arrow step 10 mA, Space play/pause, Home / End jump to 0 / 500 mA. P flips the polarity. C / Shift + C next / previous config.<span id="toghint"> S shows / hides the hotspot spheres.</span></div>
+<div class="stage">
+  <div class="bar" id="barwrap"><div id="ebar"><div class="bartitle">|dE_parallel/ds|<br><small>[dB(1e+4 V/m²)]</small></div><div class="barbody"><div class="grad" style="background:linear-gradient(to top, rgb(0, 0, 0) 0.00%, rgb(0, 19, 43) 3.33%, rgb(0, 38, 87) 6.67%, rgb(0, 55, 129) 10.37%, rgb(0, 44, 151) 13.70%, rgb(0, 33, 173) 17.04%, rgb(8, 23, 191) 20.74%, rgb(52, 14, 191) 24.07%, rgb(96, 6, 191) 27.41%, rgb(134, 0, 184) 31.11%, rgb(156, 0, 162) 34.44%, rgb(178, 0, 140) 37.78%, rgb(198, 0, 109) 41.48%, rgb(215, 0, 65) 44.81%, rgb(233, 0, 21) 48.15%, rgb(244, 21, 0) 51.85%, rgb(248, 65, 0) 55.19%, rgb(253, 109, 0) 58.52%, rgb(255, 140, 0) 62.22%, rgb(255, 162, 0) 65.56%, rgb(255, 184, 0) 68.89%, rgb(255, 202, 15) 72.59%, rgb(255, 219, 37) 75.93%, rgb(255, 236, 59) 79.26%, rgb(255, 243, 92) 82.96%, rgb(255, 249, 128) 86.30%, rgb(255, 254, 164) 89.63%, rgb(255, 255, 195) 93.33%, rgb(255, 255, 225) 96.67%, rgb(255, 255, 255) 100.00%)"></div><div class="ticks"><span style="bottom:0.00%">-40</span><span style="bottom:25.00%">-30</span><span style="bottom:50.00%">-20</span><span style="bottom:75.00%">-10</span><span style="bottom:100.00%">0</span></div></div></div><div id="sbar"><div class="bartitle">Hotspot threshold<br><small>[mA, log scale]</small></div><div class="barbody"><div class="grad" style="background:linear-gradient(to top, rgb(178, 255, 0) 0.00%, rgb(0, 255, 140) 35.00%, rgb(26, 115, 255) 65.00%, rgb(184, 38, 255) 100.00%)"></div><div class="ticks"><span style="bottom:0.00%">5</span><span style="bottom:15.05%">10</span><span style="bottom:30.10%">20</span><span style="bottom:50.00%">50</span><span style="bottom:65.05%">100</span><span style="bottom:80.10%">200</span><span style="bottom:100.00%">500</span></div></div></div></div>
+  <div class="panels" id="panels"></div>
+</div>
+<script>
+const META = [{"cfg": "DV-U", "title": "DV-U", "sub": "Config: DV-U · Diameter: 15 µm", "bar": "<div id=\"ebar\"><div class=\"bartitle\">|dE_parallel/ds|<br><small>[dB(1e+4 V/m²)]<\/small><\/div><div class=\"barbody\"><div class=\"grad\" style=\"background:linear-gradient(to top, rgb(0, 0, 0) 0.00%, rgb(0, 19, 43) 3.33%, rgb(0, 38, 87) 6.67%, rgb(0, 55, 129) 10.37%, rgb(0, 44, 151) 13.70%, rgb(0, 33, 173) 17.04%, rgb(8, 23, 191) 20.74%, rgb(52, 14, 191) 24.07%, rgb(96, 6, 191) 27.41%, rgb(134, 0, 184) 31.11%, rgb(156, 0, 162) 34.44%, rgb(178, 0, 140) 37.78%, rgb(198, 0, 109) 41.48%, rgb(215, 0, 65) 44.81%, rgb(233, 0, 21) 48.15%, rgb(244, 21, 0) 51.85%, rgb(248, 65, 0) 55.19%, rgb(253, 109, 0) 58.52%, rgb(255, 140, 0) 62.22%, rgb(255, 162, 0) 65.56%, rgb(255, 184, 0) 68.89%, rgb(255, 202, 15) 72.59%, rgb(255, 219, 37) 75.93%, rgb(255, 236, 59) 79.26%, rgb(255, 243, 92) 82.96%, rgb(255, 249, 128) 86.30%, rgb(255, 254, 164) 89.63%, rgb(255, 255, 195) 93.33%, rgb(255, 255, 225) 96.67%, rgb(255, 255, 255) 100.00%)\"><\/div><div class=\"ticks\"><span style=\"bottom:0.00%\">-40<\/span><span style=\"bottom:25.00%\">-30<\/span><span style=\"bottom:50.00%\">-20<\/span><span style=\"bottom:75.00%\">-10<\/span><span style=\"bottom:100.00%\">0<\/span><\/div><\/div><\/div><div id=\"sbar\"><div class=\"bartitle\">Hotspot threshold<br><small>[mA, log scale]<\/small><\/div><div class=\"barbody\"><div class=\"grad\" style=\"background:linear-gradient(to top, rgb(178, 255, 0) 0.00%, rgb(0, 255, 140) 35.00%, rgb(26, 115, 255) 65.00%, rgb(184, 38, 255) 100.00%)\"><\/div><div class=\"ticks\"><span style=\"bottom:0.00%\">5<\/span><span style=\"bottom:15.05%\">10<\/span><span style=\"bottom:30.10%\">20<\/span><span style=\"bottom:50.00%\">50<\/span><span style=\"bottom:65.05%\">100<\/span><span style=\"bottom:80.10%\">200<\/span><span style=\"bottom:100.00%\">500<\/span><\/div><\/div><\/div>", "w": 720, "h": 1127}, {"cfg": "DV-PU", "title": "DV-PU", "sub": "Config: DV-PU · Diameter: 15 µm", "bar": "<div id=\"ebar\"><div class=\"bartitle\">|dE_parallel/ds|<br><small>[dB(1e+4 V/m²)]<\/small><\/div><div class=\"barbody\"><div class=\"grad\" style=\"background:linear-gradient(to top, rgb(0, 0, 0) 0.00%, rgb(0, 19, 43) 3.33%, rgb(0, 38, 87) 6.67%, rgb(0, 55, 129) 10.37%, rgb(0, 44, 151) 13.70%, rgb(0, 33, 173) 17.04%, rgb(8, 23, 191) 20.74%, rgb(52, 14, 191) 24.07%, rgb(96, 6, 191) 27.41%, rgb(134, 0, 184) 31.11%, rgb(156, 0, 162) 34.44%, rgb(178, 0, 140) 37.78%, rgb(198, 0, 109) 41.48%, rgb(215, 0, 65) 44.81%, rgb(233, 0, 21) 48.15%, rgb(244, 21, 0) 51.85%, rgb(248, 65, 0) 55.19%, rgb(253, 109, 0) 58.52%, rgb(255, 140, 0) 62.22%, rgb(255, 162, 0) 65.56%, rgb(255, 184, 0) 68.89%, rgb(255, 202, 15) 72.59%, rgb(255, 219, 37) 75.93%, rgb(255, 236, 59) 79.26%, rgb(255, 243, 92) 82.96%, rgb(255, 249, 128) 86.30%, rgb(255, 254, 164) 89.63%, rgb(255, 255, 195) 93.33%, rgb(255, 255, 225) 96.67%, rgb(255, 255, 255) 100.00%)\"><\/div><div class=\"ticks\"><span style=\"bottom:0.00%\">-40<\/span><span style=\"bottom:25.00%\">-30<\/span><span style=\"bottom:50.00%\">-20<\/span><span style=\"bottom:75.00%\">-10<\/span><span style=\"bottom:100.00%\">0<\/span><\/div><\/div><\/div><div id=\"sbar\"><div class=\"bartitle\">Hotspot threshold<br><small>[mA, log scale]<\/small><\/div><div class=\"barbody\"><div class=\"grad\" style=\"background:linear-gradient(to top, rgb(178, 255, 0) 0.00%, rgb(0, 255, 140) 35.00%, rgb(26, 115, 255) 65.00%, rgb(184, 38, 255) 100.00%)\"><\/div><div class=\"ticks\"><span style=\"bottom:0.00%\">5<\/span><span style=\"bottom:15.05%\">10<\/span><span style=\"bottom:30.10%\">20<\/span><span style=\"bottom:50.00%\">50<\/span><span style=\"bottom:65.05%\">100<\/span><span style=\"bottom:80.10%\">200<\/span><span style=\"bottom:100.00%\">500<\/span><\/div><\/div><\/div>", "w": 720, "h": 1127}, {"cfg": "DV-I", "title": "DV-I", "sub": "Config: DV-I · Diameter: 15 µm", "bar": "<div id=\"ebar\"><div class=\"bartitle\">|dE_parallel/ds|<br><small>[dB(1e+4 V/m²)]<\/small><\/div><div class=\"barbody\"><div class=\"grad\" style=\"background:linear-gradient(to top, rgb(0, 0, 0) 0.00%, rgb(0, 19, 43) 3.33%, rgb(0, 38, 87) 6.67%, rgb(0, 55, 129) 10.37%, rgb(0, 44, 151) 13.70%, rgb(0, 33, 173) 17.04%, rgb(8, 23, 191) 20.74%, rgb(52, 14, 191) 24.07%, rgb(96, 6, 191) 27.41%, rgb(134, 0, 184) 31.11%, rgb(156, 0, 162) 34.44%, rgb(178, 0, 140) 37.78%, rgb(198, 0, 109) 41.48%, rgb(215, 0, 65) 44.81%, rgb(233, 0, 21) 48.15%, rgb(244, 21, 0) 51.85%, rgb(248, 65, 0) 55.19%, rgb(253, 109, 0) 58.52%, rgb(255, 140, 0) 62.22%, rgb(255, 162, 0) 65.56%, rgb(255, 184, 0) 68.89%, rgb(255, 202, 15) 72.59%, rgb(255, 219, 37) 75.93%, rgb(255, 236, 59) 79.26%, rgb(255, 243, 92) 82.96%, rgb(255, 249, 128) 86.30%, rgb(255, 254, 164) 89.63%, rgb(255, 255, 195) 93.33%, rgb(255, 255, 225) 96.67%, rgb(255, 255, 255) 100.00%)\"><\/div><div class=\"ticks\"><span style=\"bottom:0.00%\">-40<\/span><span style=\"bottom:25.00%\">-30<\/span><span style=\"bottom:50.00%\">-20<\/span><span style=\"bottom:75.00%\">-10<\/span><span style=\"bottom:100.00%\">0<\/span><\/div><\/div><\/div><div id=\"sbar\"><div class=\"bartitle\">Hotspot threshold<br><small>[mA, log scale]<\/small><\/div><div class=\"barbody\"><div class=\"grad\" style=\"background:linear-gradient(to top, rgb(178, 255, 0) 0.00%, rgb(0, 255, 140) 35.00%, rgb(26, 115, 255) 65.00%, rgb(184, 38, 255) 100.00%)\"><\/div><div class=\"ticks\"><span style=\"bottom:0.00%\">5<\/span><span style=\"bottom:15.05%\">10<\/span><span style=\"bottom:30.10%\">20<\/span><span style=\"bottom:50.00%\">50<\/span><span style=\"bottom:65.05%\">100<\/span><span style=\"bottom:80.10%\">200<\/span><span style=\"bottom:100.00%\">500<\/span><\/div><\/div><\/div>", "w": 720, "h": 1127}, {"cfg": "DV-PI", "title": "DV-PI", "sub": "Config: DV-PI · Diameter: 15 µm", "bar": "<div id=\"ebar\"><div class=\"bartitle\">|dE_parallel/ds|<br><small>[dB(1e+4 V/m²)]<\/small><\/div><div class=\"barbody\"><div class=\"grad\" style=\"background:linear-gradient(to top, rgb(0, 0, 0) 0.00%, rgb(0, 19, 43) 3.33%, rgb(0, 38, 87) 6.67%, rgb(0, 55, 129) 10.37%, rgb(0, 44, 151) 13.70%, rgb(0, 33, 173) 17.04%, rgb(8, 23, 191) 20.74%, rgb(52, 14, 191) 24.07%, rgb(96, 6, 191) 27.41%, rgb(134, 0, 184) 31.11%, rgb(156, 0, 162) 34.44%, rgb(178, 0, 140) 37.78%, rgb(198, 0, 109) 41.48%, rgb(215, 0, 65) 44.81%, rgb(233, 0, 21) 48.15%, rgb(244, 21, 0) 51.85%, rgb(248, 65, 0) 55.19%, rgb(253, 109, 0) 58.52%, rgb(255, 140, 0) 62.22%, rgb(255, 162, 0) 65.56%, rgb(255, 184, 0) 68.89%, rgb(255, 202, 15) 72.59%, rgb(255, 219, 37) 75.93%, rgb(255, 236, 59) 79.26%, rgb(255, 243, 92) 82.96%, rgb(255, 249, 128) 86.30%, rgb(255, 254, 164) 89.63%, rgb(255, 255, 195) 93.33%, rgb(255, 255, 225) 96.67%, rgb(255, 255, 255) 100.00%)\"><\/div><div class=\"ticks\"><span style=\"bottom:0.00%\">-40<\/span><span style=\"bottom:25.00%\">-30<\/span><span style=\"bottom:50.00%\">-20<\/span><span style=\"bottom:75.00%\">-10<\/span><span style=\"bottom:100.00%\">0<\/span><\/div><\/div><\/div><div id=\"sbar\"><div class=\"bartitle\">Hotspot threshold<br><small>[mA, log scale]<\/small><\/div><div class=\"barbody\"><div class=\"grad\" style=\"background:linear-gradient(to top, rgb(178, 255, 0) 0.00%, rgb(0, 255, 140) 35.00%, rgb(26, 115, 255) 65.00%, rgb(184, 38, 255) 100.00%)\"><\/div><div class=\"ticks\"><span style=\"bottom:0.00%\">5<\/span><span style=\"bottom:15.05%\">10<\/span><span style=\"bottom:30.10%\">20<\/span><span style=\"bottom:50.00%\">50<\/span><span style=\"bottom:65.05%\">100<\/span><span style=\"bottom:80.10%\">200<\/span><span style=\"bottom:100.00%\">500<\/span><\/div><\/div><\/div>", "w": 720, "h": 1127}, {"cfg": "DM-C", "title": "DM-C", "sub": "Config: DM-C · Diameter: 15 µm", "bar": "<div id=\"ebar\"><div class=\"bartitle\">|dE_parallel/ds|<br><small>[dB(1e+4 V/m²)]<\/small><\/div><div class=\"barbody\"><div class=\"grad\" style=\"background:linear-gradient(to top, rgb(0, 0, 0) 0.00%, rgb(0, 19, 43) 3.33%, rgb(0, 38, 87) 6.67%, rgb(0, 55, 129) 10.37%, rgb(0, 44, 151) 13.70%, rgb(0, 33, 173) 17.04%, rgb(8, 23, 191) 20.74%, rgb(52, 14, 191) 24.07%, rgb(96, 6, 191) 27.41%, rgb(134, 0, 184) 31.11%, rgb(156, 0, 162) 34.44%, rgb(178, 0, 140) 37.78%, rgb(198, 0, 109) 41.48%, rgb(215, 0, 65) 44.81%, rgb(233, 0, 21) 48.15%, rgb(244, 21, 0) 51.85%, rgb(248, 65, 0) 55.19%, rgb(253, 109, 0) 58.52%, rgb(255, 140, 0) 62.22%, rgb(255, 162, 0) 65.56%, rgb(255, 184, 0) 68.89%, rgb(255, 202, 15) 72.59%, rgb(255, 219, 37) 75.93%, rgb(255, 236, 59) 79.26%, rgb(255, 243, 92) 82.96%, rgb(255, 249, 128) 86.30%, rgb(255, 254, 164) 89.63%, rgb(255, 255, 195) 93.33%, rgb(255, 255, 225) 96.67%, rgb(255, 255, 255) 100.00%)\"><\/div><div class=\"ticks\"><span style=\"bottom:0.00%\">-40<\/span><span style=\"bottom:25.00%\">-30<\/span><span style=\"bottom:50.00%\">-20<\/span><span style=\"bottom:75.00%\">-10<\/span><span style=\"bottom:100.00%\">0<\/span><\/div><\/div><\/div><div id=\"sbar\"><div class=\"bartitle\">Hotspot threshold<br><small>[mA, log scale]<\/small><\/div><div class=\"barbody\"><div class=\"grad\" style=\"background:linear-gradient(to top, rgb(178, 255, 0) 0.00%, rgb(0, 255, 140) 35.00%, rgb(26, 115, 255) 65.00%, rgb(184, 38, 255) 100.00%)\"><\/div><div class=\"ticks\"><span style=\"bottom:0.00%\">5<\/span><span style=\"bottom:15.05%\">10<\/span><span style=\"bottom:30.10%\">20<\/span><span style=\"bottom:50.00%\">50<\/span><span style=\"bottom:65.05%\">100<\/span><span style=\"bottom:80.10%\">200<\/span><span style=\"bottom:100.00%\">500<\/span><\/div><\/div><\/div>", "w": 720, "h": 1127}, {"cfg": "DM-R", "title": "DM-R", "sub": "Config: DM-R · Diameter: 15 µm", "bar": "<div id=\"ebar\"><div class=\"bartitle\">|dE_parallel/ds|<br><small>[dB(1e+4 V/m²)]<\/small><\/div><div class=\"barbody\"><div class=\"grad\" style=\"background:linear-gradient(to top, rgb(0, 0, 0) 0.00%, rgb(0, 19, 43) 3.33%, rgb(0, 38, 87) 6.67%, rgb(0, 55, 129) 10.37%, rgb(0, 44, 151) 13.70%, rgb(0, 33, 173) 17.04%, rgb(8, 23, 191) 20.74%, rgb(52, 14, 191) 24.07%, rgb(96, 6, 191) 27.41%, rgb(134, 0, 184) 31.11%, rgb(156, 0, 162) 34.44%, rgb(178, 0, 140) 37.78%, rgb(198, 0, 109) 41.48%, rgb(215, 0, 65) 44.81%, rgb(233, 0, 21) 48.15%, rgb(244, 21, 0) 51.85%, rgb(248, 65, 0) 55.19%, rgb(253, 109, 0) 58.52%, rgb(255, 140, 0) 62.22%, rgb(255, 162, 0) 65.56%, rgb(255, 184, 0) 68.89%, rgb(255, 202, 15) 72.59%, rgb(255, 219, 37) 75.93%, rgb(255, 236, 59) 79.26%, rgb(255, 243, 92) 82.96%, rgb(255, 249, 128) 86.30%, rgb(255, 254, 164) 89.63%, rgb(255, 255, 195) 93.33%, rgb(255, 255, 225) 96.67%, rgb(255, 255, 255) 100.00%)\"><\/div><div class=\"ticks\"><span style=\"bottom:0.00%\">-40<\/span><span style=\"bottom:25.00%\">-30<\/span><span style=\"bottom:50.00%\">-20<\/span><span style=\"bottom:75.00%\">-10<\/span><span style=\"bottom:100.00%\">0<\/span><\/div><\/div><\/div><div id=\"sbar\"><div class=\"bartitle\">Hotspot threshold<br><small>[mA, log scale]<\/small><\/div><div class=\"barbody\"><div class=\"grad\" style=\"background:linear-gradient(to top, rgb(178, 255, 0) 0.00%, rgb(0, 255, 140) 35.00%, rgb(26, 115, 255) 65.00%, rgb(184, 38, 255) 100.00%)\"><\/div><div class=\"ticks\"><span style=\"bottom:0.00%\">5<\/span><span style=\"bottom:15.05%\">10<\/span><span style=\"bottom:30.10%\">20<\/span><span style=\"bottom:50.00%\">50<\/span><span style=\"bottom:65.05%\">100<\/span><span style=\"bottom:80.10%\">200<\/span><span style=\"bottom:100.00%\">500<\/span><\/div><\/div><\/div>", "w": 720, "h": 1127}, {"cfg": "DO-I", "title": "DO-I", "sub": "Config: DO-I · Diameter: 15 µm", "bar": "<div id=\"ebar\"><div class=\"bartitle\">|dE_parallel/ds|<br><small>[dB(1e+4 V/m²)]<\/small><\/div><div class=\"barbody\"><div class=\"grad\" style=\"background:linear-gradient(to top, rgb(0, 0, 0) 0.00%, rgb(0, 19, 43) 3.33%, rgb(0, 38, 87) 6.67%, rgb(0, 55, 129) 10.37%, rgb(0, 44, 151) 13.70%, rgb(0, 33, 173) 17.04%, rgb(8, 23, 191) 20.74%, rgb(52, 14, 191) 24.07%, rgb(96, 6, 191) 27.41%, rgb(134, 0, 184) 31.11%, rgb(156, 0, 162) 34.44%, rgb(178, 0, 140) 37.78%, rgb(198, 0, 109) 41.48%, rgb(215, 0, 65) 44.81%, rgb(233, 0, 21) 48.15%, rgb(244, 21, 0) 51.85%, rgb(248, 65, 0) 55.19%, rgb(253, 109, 0) 58.52%, rgb(255, 140, 0) 62.22%, rgb(255, 162, 0) 65.56%, rgb(255, 184, 0) 68.89%, rgb(255, 202, 15) 72.59%, rgb(255, 219, 37) 75.93%, rgb(255, 236, 59) 79.26%, rgb(255, 243, 92) 82.96%, rgb(255, 249, 128) 86.30%, rgb(255, 254, 164) 89.63%, rgb(255, 255, 195) 93.33%, rgb(255, 255, 225) 96.67%, rgb(255, 255, 255) 100.00%)\"><\/div><div class=\"ticks\"><span style=\"bottom:0.00%\">-40<\/span><span style=\"bottom:25.00%\">-30<\/span><span style=\"bottom:50.00%\">-20<\/span><span style=\"bottom:75.00%\">-10<\/span><span style=\"bottom:100.00%\">0<\/span><\/div><\/div><\/div><div id=\"sbar\"><div class=\"bartitle\">Hotspot threshold<br><small>[mA, log scale]<\/small><\/div><div class=\"barbody\"><div class=\"grad\" style=\"background:linear-gradient(to top, rgb(178, 255, 0) 0.00%, rgb(0, 255, 140) 35.00%, rgb(26, 115, 255) 65.00%, rgb(184, 38, 255) 100.00%)\"><\/div><div class=\"ticks\"><span style=\"bottom:0.00%\">5<\/span><span style=\"bottom:15.05%\">10<\/span><span style=\"bottom:30.10%\">20<\/span><span style=\"bottom:50.00%\">50<\/span><span style=\"bottom:65.05%\">100<\/span><span style=\"bottom:80.10%\">200<\/span><span style=\"bottom:100.00%\">500<\/span><\/div><\/div><\/div>", "w": 720, "h": 1126}, {"cfg": "DO-C", "title": "DO-C", "sub": "Config: DO-C · Diameter: 15 µm", "bar": "<div id=\"ebar\"><div class=\"bartitle\">|dE_parallel/ds|<br><small>[dB(1e+4 V/m²)]<\/small><\/div><div class=\"barbody\"><div class=\"grad\" style=\"background:linear-gradient(to top, rgb(0, 0, 0) 0.00%, rgb(0, 19, 43) 3.33%, rgb(0, 38, 87) 6.67%, rgb(0, 55, 129) 10.37%, rgb(0, 44, 151) 13.70%, rgb(0, 33, 173) 17.04%, rgb(8, 23, 191) 20.74%, rgb(52, 14, 191) 24.07%, rgb(96, 6, 191) 27.41%, rgb(134, 0, 184) 31.11%, rgb(156, 0, 162) 34.44%, rgb(178, 0, 140) 37.78%, rgb(198, 0, 109) 41.48%, rgb(215, 0, 65) 44.81%, rgb(233, 0, 21) 48.15%, rgb(244, 21, 0) 51.85%, rgb(248, 65, 0) 55.19%, rgb(253, 109, 0) 58.52%, rgb(255, 140, 0) 62.22%, rgb(255, 162, 0) 65.56%, rgb(255, 184, 0) 68.89%, rgb(255, 202, 15) 72.59%, rgb(255, 219, 37) 75.93%, rgb(255, 236, 59) 79.26%, rgb(255, 243, 92) 82.96%, rgb(255, 249, 128) 86.30%, rgb(255, 254, 164) 89.63%, rgb(255, 255, 195) 93.33%, rgb(255, 255, 225) 96.67%, rgb(255, 255, 255) 100.00%)\"><\/div><div class=\"ticks\"><span style=\"bottom:0.00%\">-40<\/span><span style=\"bottom:25.00%\">-30<\/span><span style=\"bottom:50.00%\">-20<\/span><span style=\"bottom:75.00%\">-10<\/span><span style=\"bottom:100.00%\">0<\/span><\/div><\/div><\/div><div id=\"sbar\"><div class=\"bartitle\">Hotspot threshold<br><small>[mA, log scale]<\/small><\/div><div class=\"barbody\"><div class=\"grad\" style=\"background:linear-gradient(to top, rgb(178, 255, 0) 0.00%, rgb(0, 255, 140) 35.00%, rgb(26, 115, 255) 65.00%, rgb(184, 38, 255) 100.00%)\"><\/div><div class=\"ticks\"><span style=\"bottom:0.00%\">5<\/span><span style=\"bottom:15.05%\">10<\/span><span style=\"bottom:30.10%\">20<\/span><span style=\"bottom:50.00%\">50<\/span><span style=\"bottom:65.05%\">100<\/span><span style=\"bottom:80.10%\">200<\/span><span style=\"bottom:100.00%\">500<\/span><\/div><\/div><\/div>", "w": 720, "h": 1126}, {"cfg": "DH-C", "title": "DH-C", "sub": "Config: DH-C · Diameter: 15 µm", "bar": "<div id=\"ebar\"><div class=\"bartitle\">|dE_parallel/ds|<br><small>[dB(1e+4 V/m²)]<\/small><\/div><div class=\"barbody\"><div class=\"grad\" style=\"background:linear-gradient(to top, rgb(0, 0, 0) 0.00%, rgb(0, 19, 43) 3.33%, rgb(0, 38, 87) 6.67%, rgb(0, 55, 129) 10.37%, rgb(0, 44, 151) 13.70%, rgb(0, 33, 173) 17.04%, rgb(8, 23, 191) 20.74%, rgb(52, 14, 191) 24.07%, rgb(96, 6, 191) 27.41%, rgb(134, 0, 184) 31.11%, rgb(156, 0, 162) 34.44%, rgb(178, 0, 140) 37.78%, rgb(198, 0, 109) 41.48%, rgb(215, 0, 65) 44.81%, rgb(233, 0, 21) 48.15%, rgb(244, 21, 0) 51.85%, rgb(248, 65, 0) 55.19%, rgb(253, 109, 0) 58.52%, rgb(255, 140, 0) 62.22%, rgb(255, 162, 0) 65.56%, rgb(255, 184, 0) 68.89%, rgb(255, 202, 15) 72.59%, rgb(255, 219, 37) 75.93%, rgb(255, 236, 59) 79.26%, rgb(255, 243, 92) 82.96%, rgb(255, 249, 128) 86.30%, rgb(255, 254, 164) 89.63%, rgb(255, 255, 195) 93.33%, rgb(255, 255, 225) 96.67%, rgb(255, 255, 255) 100.00%)\"><\/div><div class=\"ticks\"><span style=\"bottom:0.00%\">-40<\/span><span style=\"bottom:25.00%\">-30<\/span><span style=\"bottom:50.00%\">-20<\/span><span style=\"bottom:75.00%\">-10<\/span><span style=\"bottom:100.00%\">0<\/span><\/div><\/div><\/div><div id=\"sbar\"><div class=\"bartitle\">Hotspot threshold<br><small>[mA, log scale]<\/small><\/div><div class=\"barbody\"><div class=\"grad\" style=\"background:linear-gradient(to top, rgb(178, 255, 0) 0.00%, rgb(0, 255, 140) 35.00%, rgb(26, 115, 255) 65.00%, rgb(184, 38, 255) 100.00%)\"><\/div><div class=\"ticks\"><span style=\"bottom:0.00%\">5<\/span><span style=\"bottom:15.05%\">10<\/span><span style=\"bottom:30.10%\">20<\/span><span style=\"bottom:50.00%\">50<\/span><span style=\"bottom:65.05%\">100<\/span><span style=\"bottom:80.10%\">200<\/span><span style=\"bottom:100.00%\">500<\/span><\/div><\/div><\/div>", "w": 720, "h": 1118}];
+const ORDER = META.map(m => m.cfg);
+const DATA = {};
+const cfgsel = document.getElementById("cfgsel");
+const polarity = document.getElementById("polarity");
+const spheres = document.getElementById("spheres");
+const sbar_ok = () => document.getElementById("sbar");
+const slider = document.getElementById("slider");
+const num = document.getElementById("num");
+const play = document.getElementById("play");
+const speed = document.getElementById("speed");
+const panels = document.getElementById("panels");
+const loading = document.getElementById("loading");
+const TITLES = ["Back", "Front"];
+const MAX = 500;
+let CFG = null, D = null, FRAMES = null, FRAMES_NS = null, IDX = null;
+let current = 0, busy = false;
+
+const imgs = TITLES.map((title) => {
+  const fig = document.createElement("figure");
+  const cap = document.createElement("figcaption");
+  cap.textContent = title;
+  const img = document.createElement("img");
+  img.alt = title + " at current";
+  fig.append(cap, img);
+  panels.append(fig);
+  return img;
+});
+
+
+window.__depolLoad = (cfg, d) => { DATA[cfg] = d; };
+// keep at most KEEP configs in memory (each ~150 MB of frames); a dropped one
+// reloads from disk in well under a second
+const KEEP = 3, RECENT = [];
+function remember(cfg) {
+  const i = RECENT.indexOf(cfg);
+  if (i >= 0) RECENT.splice(i, 1);
+  RECENT.push(cfg);
+  while (RECENT.length > KEEP) {
+    const old = RECENT.shift();
+    delete DATA[old];
+    document.querySelectorAll('script[data-cfg="' + old + '"]').forEach(s => s.remove());
+  }
+}
+function getData(cfg) {
+  return loadData(cfg).then((d) => { remember(cfg); return d; });
+}
+function loadData(cfg) {
+  if (DATA[cfg]) return Promise.resolve(DATA[cfg]);
+  return new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = "data/" + encodeURIComponent(cfg) + ".js";
+    s.dataset.cfg = cfg;
+    s.onload = () => DATA[cfg] ? resolve(DATA[cfg]) : reject("data file did not register");
+    s.onerror = () => reject("missing data/" + cfg + ".js (keep index.html next to the data folder)");
+    document.head.append(s);
+  });
+}
+
+
+function applyConfig(cfg, d) {
+  const m = META[ORDER.indexOf(cfg)];
+  CFG = cfg; D = d; IDX = d.IDX;
+  document.documentElement.style.setProperty("--w", m.w);
+  document.documentElement.style.setProperty("--h", m.h);
+  document.getElementById("cfgtitle").textContent = m.title;
+  document.getElementById("cfgsub").innerHTML = m.sub;
+  document.getElementById("barwrap").innerHTML = m.bar;
+  const sb = sbar_ok();
+  if (sb) sb.style.visibility = spheres.checked ? "visible" : "hidden";
+  FRAMES = D.ALL[polarity.value];
+  FRAMES_NS = D.ALL_NS ? D.ALL_NS[polarity.value] : null;
+  document.getElementById("togwrap").style.display = FRAMES_NS ? "" : "none";
+  document.getElementById("toghint").style.display = FRAMES_NS ? "" : "none";
+  if (cfgsel.value !== cfg) cfgsel.value = cfg;
+  if (location.hash !== "#" + cfg) history.replaceState(null, "", "#" + cfg);
+  show(current);
+}
+
+function selectConfig(cfg) {
+  if (!ORDER.includes(cfg)) cfg = ORDER[0];
+  if (busy) return;
+  busy = true;
+  cfgsel.disabled = true;
+  loading.textContent = DATA[cfg] ? "" : "Loading " + cfg + " ...";
+  // let the browser paint the loading text before the (possibly slow) load
+  setTimeout(() => {
+    getData(cfg).then((d) => {
+      loading.textContent = "";
+      applyConfig(cfg, d);
+    }).catch((err) => {
+      loading.textContent = "Could not load " + cfg + ": " + err;
+      if (CFG) cfgsel.value = CFG;
+    }).finally(() => { busy = false; cfgsel.disabled = false; });
+  }, 30);
+}
+
+cfgsel.addEventListener("change", () => { stop(); selectConfig(cfgsel.value); });
+window.addEventListener("hashchange", () => {
+  const c = decodeURIComponent(location.hash.slice(1));
+  if (c && c !== CFG) selectConfig(c);
+});
+
+spheres.addEventListener("change", () => {
+  const sb = sbar_ok();
+  if (sb) sb.style.visibility = spheres.checked ? "visible" : "hidden";
+  show(current);
+});
+polarity.addEventListener("change", () => {
+  if (!D) return;
+  FRAMES = D.ALL[polarity.value];
+  FRAMES_NS = D.ALL_NS ? D.ALL_NS[polarity.value] : null;
+  show(current);
+});
+
+function show(mA) {
+  mA = Math.max(0, Math.min(MAX, Math.round(Number(mA))));
+  if (!Number.isFinite(mA)) return;
+  current = mA;
+  slider.value = mA;
+  if (document.activeElement !== num) num.value = mA;
+  if (!FRAMES) return;
+  const set = (FRAMES_NS && !spheres.checked) ? FRAMES_NS : FRAMES;
+  imgs.forEach((img, i) => { img.src = set[i][IDX[mA]]; img.alt = TITLES[i] + " at " + mA + " mA (" + CFG + ")"; });
+}
+
+slider.addEventListener("input", () => show(slider.value));
+num.addEventListener("input", () => { if (num.value !== "") show(num.value); });
+num.addEventListener("change", () => { show(num.value === "" ? current : num.value); num.value = current; });
+num.addEventListener("blur", () => { num.value = current; });
+
+let timer = null, last = 0, acc = 0;
+function tick(t) {
+  if (timer === null) return;
+  const dt = last ? (t - last) / 1000 : 0;
+  last = t;
+  acc += dt * Number(speed.value);
+  const step = Math.floor(acc);
+  if (step > 0) {
+    acc -= step;
+    if (current >= MAX) { stop(); return; }
+    show(Math.min(MAX, current + step));
+  }
+  timer = requestAnimationFrame(tick);
+}
+function start() {
+  if (!FRAMES) return;
+  if (current >= MAX) show(0);
+  last = 0; acc = 0;
+  timer = requestAnimationFrame(tick);
+  play.innerHTML = "&#10074;&#10074; Pause";
+}
+function stop() {
+  if (timer !== null) cancelAnimationFrame(timer);
+  timer = null;
+  play.innerHTML = "&#9654; Play";
+}
+play.addEventListener("click", () => (timer === null ? start() : stop()));
+
+document.addEventListener("keydown", (e) => {
+  if (e.target === num || e.target === speed || e.target === polarity || e.target === cfgsel) return;
+  if (e.key === "p" || e.key === "P") {
+    polarity.selectedIndex = (polarity.selectedIndex + 1) % polarity.options.length;
+    polarity.dispatchEvent(new Event("change")); e.preventDefault(); return; }
+  if ((e.key === "c" || e.key === "C") && !busy) {
+    const i = ORDER.indexOf(CFG) + (e.shiftKey ? -1 : 1);
+    stop(); selectConfig(ORDER[(i + ORDER.length) % ORDER.length]); e.preventDefault(); return; }
+  const big = e.shiftKey ? 10 : 1;
+  if (e.key === "ArrowRight" || e.key === "ArrowUp") { stop(); show(current + big); e.preventDefault(); }
+  else if (e.key === "ArrowLeft" || e.key === "ArrowDown") { stop(); show(current - big); e.preventDefault(); }
+  else if (e.key === "Home") { stop(); show(0); e.preventDefault(); }
+  else if (e.key === "End") { stop(); show(MAX); e.preventDefault(); }
+  else if ((e.key === "s" || e.key === "S") && FRAMES_NS) {
+    spheres.checked = !spheres.checked; spheres.dispatchEvent(new Event("change")); e.preventDefault(); }
+  else if (e.key === " " && e.target.tagName !== "BUTTON") { timer === null ? start() : stop(); e.preventDefault(); }
+});
+
+show(0);
+selectConfig(decodeURIComponent(location.hash.slice(1)) || ORDER[0]);
+</script>
+</body>
+</html>
