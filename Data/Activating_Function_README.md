@@ -35,6 +35,10 @@ in the animations.
   voxel grid at each node, scaled by the configuration's current-normalization
   factor (`Data/Current Normalization Data.csv`, gives 100 mA), then divided by
   100 to give per mA. Everything is linear in current: multiply by the current in mA.
+- **Updated 2026-12-08 (Issues Log, Issue 5):** values are per mA of **peak** current (1 ms
+  rectangular pulse). The files first written used the old normalization (100 mA "RMS" =
+  141.4 mA peak), which overstated every value by sqrt(2); all three columns were divided by
+  sqrt(2). The normalization factors in `Current Normalization Data.csv` were divided by sqrt(2) too.
 - Nodes are spaced at the 15 um MRG internode length, dx = 1.480 mm (measured
   from the NEURON spike locations; matches Sim4Life's 1480.31 um).
 - Interior nodes: discrete cable form f_n = (V[n-1] - 2 V[n] + V[n+1]) / dx^2.

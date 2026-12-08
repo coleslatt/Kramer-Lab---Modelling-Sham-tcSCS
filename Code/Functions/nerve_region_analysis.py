@@ -160,10 +160,11 @@ PATH_GEOMETRY_CSV = os.path.join(ANALYSIS_DIR, "path_geometry.csv")
 NORMALIZATION_CSV = os.path.join(RESULTS_ROOT, "Current Normalization Data.csv")
 
 # Normalization factors missing from the CSV (e.g. DH-C) can be given here
-# (= Factor of "Voltage Multiplier - <cfg> - Anisotropic Conductivity").
+# (= Factor of "Voltage Multiplier - <cfg> - Anisotropic Conductivity" / sqrt(2), Issue 5).
 FACTOR_OVERRIDES = {
-    # read (read-only) from the project 2026-12-01; not in the CSV
-    "DH-C": 0.10271199961481924,
+    # read (read-only) from the project 2026-12-01; not in the CSV.
+    # Issue 5 (2026-12-08): divided by sqrt(2) = peak-normalized (100 mA peak), like the CSV.
+    "DH-C": 0.10271199961481924 / 2 ** 0.5,
 }
 
 # Result files in the D: archive that have no Input.log, identified 2026-12-01
