@@ -84,6 +84,49 @@ Older open items: Issues 4–8, 10, 12–14 above, Open questions, Cleanup Plan 
 
 ---
 
+## Documentation (added 2026-12-08)
+
+Tasks for the publication draft (Google Doc **"Sham Publication.1"**) and other write-ups. These items come from comparing the draft with this repo (`README.md`, `Data/`, `Code/modules/`) and this log on 2026-12-08. Tick them here as the draft is updated; an item tied to an unresolved Issue stays open until that Issue is settled. This log is internal and will not be published, so the paper must not cite it.
+
+**Consistency fixes (draft vs. repo)**
+
+| # | Task | Status | Notes |
+|---|---|---|---|
+| D1 | Sim4Life version | 🔴 | Draft says "V9.2.0". Repo README and CLAUDE.md §2 say 9.6 (9.6.0.22570). Confirm which version produced the final results; the `9.2` working-folder name is not the version |
+| D2 | Number of montages | 🔴 | Draft: "8 electrode montages, with an additional 2 for flipped polarities". Repo: 9 configs (DV-U, DV-PU, DV-I, DV-PI, DM-C, DM-R, DO-I, DO-C, DH-C), each with a Reversed variant (18 NEURON sims). Also say which configs are Thatcher's and which are "the 2 additional configurations we developed" |
+| D3 | Anisotropic conductivity missing from Methods | 🔴 | The NEURON results are driven by the **anisotropic** EMLF sims (white matter + nerve σ∥ 0.6 / σ⊥ 0.083 S/m, direction from each montage's isotropic field). The draft describes only an isotropic EQS sim. Add the two-step EMLF (isotropic → anisotropic) and state the Issue 4 limitation (tensor depends on the montage) |
+| D4 | Fibre selection describes only soleus | 🔴 | Draft: only soleus fibres (n=119). Actual per diameter: soleus 119 motor + 119 sensory, femoral L2–L4 45 motor + 45 sensory, dorsal roots T7–L2 46, ventral roots T7–L2 42 (416 per diameter × 3 = 1,248 per config, 18 fibre groups). Draft says "6 sets of fibers": correct it. The outline says 120 soleus entities, the text says 119: use 119. Justify T7–L2 (Issue 7) and note shared proximal trunks (pseudo-replication, Issue 6) |
+| D5 | MRG node spacing | 🔴 | Give the Sim4Life MRG geometry from `Data/MRG_Fiber_Geometry.csv` (10 µm 1087.3, 15 µm 1480.31, 20 µm 1759.16 µm node-to-node). Motor assumed equal (same node counts) |
+| D6 | Pulse timing placeholders (`xx**`) | 🔴 | From the NEURON outputs (Issue 16): 1 ms monophasic pulse, stimulus 1.01–2.00 ms, simulation 0–6.01 ms (so ~1 ms pre, ~4 ms post, 6.01 ms total). Confirm in the GUI before quoting |
+| D7 | Current normalization wording | 🔴 | Draft: normalized to "100 mA" via Current Extractor RMS current. Blocked by **Issue 5** (peak vs RMS √2): if Sim4Life's LF output is peak, absolute thresholds are ~29% low. Settle Issue 5 first, then state the convention explicitly. Normalization factors are in `Data/Current Normalization Data.csv` (0.075–0.153) |
+| D8 | Boundary conditions | 🔴 | Draft (cathode −50 V, anode +50 V) matches `boundaries_voxels.py` (±V/2, V = 100). The Simulation Run Tracker below says "100 V on the anodes, 0 V on the cathodes": fix the tracker. Fill "[Justification???]": with linear EQS and current normalization, the absolute voltage does not change the normalized field |
+| D9 | Electrode geometry | 🔴 | Fill pad/gel thicknesses and gel diameter (`xx**`). Draft says anodes are 50 × 90 mm rectangles; Issue 15 has the DM anodes as 5 cm round pads (as in Thatcher). State which montages use which anode shape. Gel σ 0.6 S/m matches `LF_Setup_Functions.py` |
+| D10 | Reversed-polarity method (placeholder) | 🔴 | Reversed configs reuse the original anisotropic EM sim through a negated Voltage Multiplier ("Voltage Multiplier - <cfg> - Reversed - Anisotropic Conductivity"); no new EMLF solve. |dE/ds| is identical, only activation differs |
+| D11 | Grid and solver details | 🔴 | Fill grid relaxation (`xx** %`), "other general grid settings" and the cell-count table. Mention the 0.75 mm "Critical Nerves" region and the 5–10 mm grid in the legs (Issue 10, limitation unless a convergence check is done) |
+| D12 | Impedances and validation | 🔴 | Simulated impedances 53–108 Ω (`Current Normalization Data.csv`) are far below real tcSCS values: no stratum corneum (Issue 14). Add this as a limitation where the draft says impedances "further validate" the model |
+| D13 | Point sensor paragraph | 🔴 | Fix the wording ("as they are conflict with"). Note that the 6.01 ms run records spike propagation only ~26 cm from the start site (Issue 16); start sites and thresholds are unaffected |
+| D14 | Computing resources (placeholder) | 🔴 | Add machine specs (128 GB RAM local machine; Sim4Life large-RAM remote server via AWS) and the solver process notes (8 processes worked; 32 failed on RAM) |
+| D15 | Terminology | ⚪ | Draft uses "tcSCS", repo README uses "tSCS". Pick one |
+
+**Missing sections**
+
+| # | Task | Status | Notes |
+|---|---|---|---|
+| D16 | Review of Modern tcSCS | 🔴 | Headings only ("Electrode montages", "Waveform") |
+| D17 | Results | 🔴 | Empty. Available material: titration thresholds per config and fibre group (`Data/<cfg>/Titration - …csv`), threshold boxplots (check them first, T17), spike-site charts, region analysis, recruitment-location figures, activating-function CSVs, model vs Thatcher ratios (Issue 15: model DM-C 0.87, DM-R 4.34 vs measured 1.53, 1.41 relative to DV-I), Normal vs Reversed. Cord current statistics need regenerating before use (Issue 13) |
+| D18 | Discussion | 🔴 | Notes only. Must cover: initiation at the cut REZ end (Issue 6), the DM-R mismatch (Issue 15), T7–L2 roots (Issue 7), montage-dependent anisotropy (Issue 4), no stratum corneum (Issue 14). Confirm the "***30 mA" value in the April notes |
+| D19 | Conclusion | 🔴 | Empty |
+
+**References**
+
+| # | Task | Status | Notes |
+|---|---|---|---|
+| D20 | Numbering | 🔴 | In-text [1]–[7] don't match the list order (e.g. [3] in the text is the TI paper, but the list puts Liang at position 3); several entries are titles only. Use a reference manager |
+| D21 | Missing citations | 🔴 | ViP 3.0 (Gosselin et al. 2014), Sim4Life, MRG model (McIntyre et al. 2002), IT'IS tissue-property database, Vargas Luna (only if the impedance correction is kept, Issue 8), the "(add sources)" in Relevance, and the electrode references in Electrode Design |
+| D22 | Jeduk DOI | 🔴 | The draft already gives it: 10.13099/ViP11017-04-1. Add it to the repo README too (closes T19) |
+
+---
+
 ## Simulation Run Tracker
 
 Each configuration needs three simulations, run in this order:
@@ -680,3 +723,4 @@ Housekeeping tasks that come out of resolved issues. These don't affect results;
 | 2026-12-03 | Git | Page audit: all 9 configs' full (LFS) + compact depol polarity pages complete and identical to local builds at `ef6e0c6`. Deleted (Cole's OK) the untracked repo folder `Animations/DO-C/ANTtocheckcamPANT/` (598 superseded DO-C master front frames copied 2026-11-19, 251 MB; never committed). | Claude |
 | 2026-12-03 | HTML | **Master polarity pages** (Cole): one page with a Config dropdown, player otherwise identical to the per-config pages. Built offline by new `Functions/tools/build_master_html.py` from the 18 finished pages (frames byte-identical, verified). Full = `Depol_Master/depol_master/index.html` + `data/<cfg>.js` (loaded on selection, max 3 configs held, ~0.5 GB); compact = single `depol_master_compact.html` (246 MB). Both tested in headless Chrome (all configs x polarity x spheres x currents, carry-over, keys, URL hash): PASS; open in 0.6 / 0.8 s. Pushed `4370367` (LFS rules added to .gitattributes). | Claude |
 | 2026-12-03 | Docs | CLAUDE.md updated with today's work (header, §3 second instance + committed memory, §4 new modules, §5.6/5.7, §7.1 page formats, new §7.2 master pages + §7.3 activating-function CSVs, §9 licence/Grid/extraction/PNG lessons, §10 notebook-cell extraction, §11 git notes, §12 status, §13 checklist). CLAUDE.md + this log pushed to the repo as `Project_Notes/` (Cole's request), each with a **remove-from-git-later** note at the top. Licence host ID redacted from the 12-02 licence row first (backup `.bak_before_git_redact`). | Claude |
+| 2026-12-08 | Docs | New **Documentation** section (D1–D22) after the To-do list: tasks for the publication draft (Google Doc "Sham Publication.1"), from comparing the draft with the repo and this log. Found: Sim4Life version mismatch (draft 9.2 vs 9.6), montage count (8 + 2 vs 9 + 9 Reversed), anisotropic step and non-soleus fibre groups missing from Methods, pulse timings available from Issue 16, the Run Tracker voltage note disagrees with `boundaries_voxels.py` (±50 V), and the Jeduk DOI for T19 is already in the draft. Done from a cloud Claude Code session (claude.ai), editing the repo copy only; the master copy on the lab machine was not updated. | Claude |
