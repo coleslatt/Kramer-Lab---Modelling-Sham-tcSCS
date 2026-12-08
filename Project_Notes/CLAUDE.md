@@ -1,10 +1,17 @@
 # CLAUDE.md — Sim4Life tSCS visualization project
 
-> **TO REMOVE FROM GIT LATER (Cole, 2026-12-03).** A copy of this file was
-> pushed to the publication repo (`Project_Notes/CLAUDE.md`) as a temporary
-> working copy. It is an internal working document, not a publication file:
-> remove it from the repo before publication (`git rm --cached`, then add it
-> to `.gitignore`). The master copy lives in `Sim4Life\9.2\CLAUDE.md`.
+> **MASTER COPY = THIS FILE (Cole, 2026-12-08).** This file and
+> `Project_Notes/Simulation_Issues_Log.md` in the publication repo
+> (`Y:\60_Cole_Slatt\Kramer-Lab---Modelling-Sham-tcSCS`) are the only live
+> copies, so they can be edited from several machines. `Sim4Life\9.2\CLAUDE.md`
+> is a one-line stub that imports this file; `Sim4Life\9.2\Simulation_Issues_Log.md`
+> is a pointer. Edit here, never in 9.2. Before editing on another machine, pull;
+> commit when done (pushing needs Cole's approval).
+>
+> **TO REMOVE FROM GIT BEFORE PUBLICATION (Cole, 2026-12-03).** Both files are
+> internal working documents, not publication files: before the repo goes public,
+> move them out of the repo (`git rm --cached`, add to `.gitignore`, keep a copy
+> elsewhere). Note that they stay in the git history unless that is rewritten.
 
 Context for Claude Code sessions working in this folder
 (`C:\Users\kramerlab\Documents\ZMT\Sim4Life\9.2`). Written 2026-11-26 from
@@ -20,7 +27,8 @@ Cole works from **two Claude accounts** (this Claude Code session and a Teams
 account in the lab). Neither sees the other's chat, so **this file + the Issues
 Log are the hand-off**: read both before acting, and record what you did in the
 Issues Log change log before you stop. **Live status** (which simulations and animations are
-done, open issues, ideas) is tracked in `Simulation_Issues_Log.md`; read
+done, open issues, ideas) is tracked in `Project_Notes/Simulation_Issues_Log.md`
+in the repo (full path `Y:\60_Cole_Slatt\Kramer-Lab---Modelling-Sham-tcSCS\Project_Notes\Simulation_Issues_Log.md`); read
 that too, and treat it as more current than this file for status.
 
 Verified on the real machine unless marked *(unverified)*.
@@ -1021,7 +1029,8 @@ disagreement clearly, and push back when something looks wrong.
 **Explanations and records:**
 - The user wants depth and real explanations, with limitations and
   uncertainty stated.
-- Record status changes in `Simulation_Issues_Log.md`: update its tables and
+- Record status changes in the repo's `Project_Notes/Simulation_Issues_Log.md`
+  (not the 9.2 pointer file): update its tables and
   add a Change log row, credited to "Claude".
 
 **Publication and git:**
