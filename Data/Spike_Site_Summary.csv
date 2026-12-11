@@ -39,6 +39,10 @@ DO-I - Reversed,dorsal,Sensory,16,7,5,0,155,0,33,183
 DO-I - Reversed,root,Motor,0,4,0,176,267,0,10,447
 DO-I - Reversed,root,Sensory,0,2,162,0,283,0,11,447
 DO-I - Reversed,ventral,Motor,41,11,0,0,119,0,20,171
+DV-I,dorsal,Sensory,115,8,8,0,52,0,1,183
+DV-I,root,Motor,447,0,0,0,0,0,0,447
+DV-I,root,Sensory,447,0,0,0,0,0,0,447
+DV-I,ventral,Motor,83,0,0,0,88,0,3,171
 DV-I - Reversed,dorsal,Sensory,8,6,26,0,143,0,24,183
 DV-I - Reversed,root,Motor,0,190,0,94,163,0,10,447
 DV-I - Reversed,root,Sensory,0,193,85,0,169,0,11,447
