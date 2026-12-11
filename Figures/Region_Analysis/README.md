@@ -1,7 +1,7 @@
 # Region analysis: depolarizing drive by nerve region, and spike direction
 
 Made with `Functions/nerve_region_analysis.py` (Sim4Life project folder), offline
-from the anisotropic EMLF results and the NEURON titration results, 2026-12-01.
+from the anisotropic EMLF results and the NEURON titration results.
 Method and decisions: `Functions/nerve_region_analysis_PLAN.md`; issues: Simulation
 Issues Log, Issues 6, 15, 16.
 
@@ -9,6 +9,8 @@ Issues Log, Issues 6, 15, 16.
 |---|---|
 | `region_boundaries.png` | The 263 nerve paths, each node coloured by region (A–G, anterior/posterior merged); dura boundary, knee (z = 0.50 m) and mid-thigh (z = 0.68 m) cut-offs, node[0] |
 | `region_heatmap.png` | Depolarizing drive per region: median over the region's paths of each path's peak, V/m² at 100 mA, sampled every 1.48 mm along the nerve, log scale 100–10,000 V/m² (= −40…0 dB re 1e4 V/m²), Normal and Reversed polarity. The field does not depend on fibre diameter; only the sampling distance matters (1.09 mm gives ~18% higher, 1.76 mm ~8% lower values, same config ranking) |
+| `region_heatmap_summed.png` / `region_summed.csv` | Depolarizing drive, max(f, 0), **summed** over every 1.48 mm sample of all paths in the region, at 100 mA (cut-end node[0] excluded). Regions with more or longer paths have larger sums, so compare configurations within a region. The CSV also holds the sums from the previous conductivity tensor (`old`) |
+| `region_heatmap_summed_old_vs_new.png` | The same sums for the previous tensor, the tangent tensor, and the change |
 | `region_metrics.csv` | Per config × polarity × diameter (10/15/20 µm) × region: peak and median-of-path-peaks (dB and V/m²), mean depolarizing drive, fraction of nodes above −20 dB, path count, length. Cut-end node[0] values excluded |
 | `end_drive.csv` | Per path × config × polarity × diameter: drive at node[0] as a cut end and as a fibre bending into the cord, best interior drive, end-drive ratio R |
 | `start_regions_D15.png` | Where NEURON spikes start (15 µm fibres), share per region |
@@ -30,5 +32,7 @@ higher than the animation colour bar in places.
 
 **Caveats:** the NEURON runs end at 6.01 ms, so spike direction is read from the
 spike front over the first ~26 cm; block detection (front stopping > 0.3 ms
-before the end of the run) is a first version. DV-PU and DO-C Reversed have no
-NEURON results yet.
+before the end of the run) is a first version.
+
+**Results used (2026-12-11):** tangent-tensor (point cloud) EMLF and NEURON results for all nine
+configurations and both polarities. All values are for 100 mA **peak**.

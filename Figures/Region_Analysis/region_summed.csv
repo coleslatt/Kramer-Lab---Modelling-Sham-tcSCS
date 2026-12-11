@@ -1,0 +1,217 @@
+results,config,region,summed_Vm2
+old,DV-U,A Central descending bundle,1542749.7658823947
+old,DV-U,B Branches flanking the bundle,2163999.427071413
+old,DV-U,C Paired trunks below the split,735163.3271783075
+old,DV-U,D/G Thin distal continuations,556.2483666708496
+old,DV-U,E Longitudinal branches,655858.975922614
+old,DV-U,F Oblique branches near the lateral pads,767829.0682182885
+old,DV-U - Reversed,A Central descending bundle,2133612.4782304694
+old,DV-U - Reversed,B Branches flanking the bundle,2111491.661225345
+old,DV-U - Reversed,C Paired trunks below the split,1160268.984506328
+old,DV-U - Reversed,D/G Thin distal continuations,141.86554638875512
+old,DV-U - Reversed,E Longitudinal branches,1047163.0953626921
+old,DV-U - Reversed,F Oblique branches near the lateral pads,888596.0494497783
+new,DV-U,A Central descending bundle,1439913.1456379215
+new,DV-U,B Branches flanking the bundle,2025686.4159429513
+new,DV-U,C Paired trunks below the split,798494.521353318
+new,DV-U,D/G Thin distal continuations,621.3219101220375
+new,DV-U,E Longitudinal branches,906208.3919229038
+new,DV-U,F Oblique branches near the lateral pads,750430.8334270035
+new,DV-U - Reversed,A Central descending bundle,2060950.5671642974
+new,DV-U - Reversed,B Branches flanking the bundle,1972554.736373447
+new,DV-U - Reversed,C Paired trunks below the split,1250850.1440862003
+new,DV-U - Reversed,D/G Thin distal continuations,168.68244219995992
+new,DV-U - Reversed,E Longitudinal branches,1295563.3056570978
+new,DV-U - Reversed,F Oblique branches near the lateral pads,865203.8975057106
+old,DV-PU,A Central descending bundle,1373110.5872117206
+old,DV-PU,B Branches flanking the bundle,2137602.0476589315
+old,DV-PU,C Paired trunks below the split,704549.6049092321
+old,DV-PU,D/G Thin distal continuations,535.3454922542472
+old,DV-PU,E Longitudinal branches,628676.3901345219
+old,DV-PU,F Oblique branches near the lateral pads,733809.377798075
+old,DV-PU - Reversed,A Central descending bundle,1792889.3392715757
+old,DV-PU - Reversed,B Branches flanking the bundle,2079794.514008867
+old,DV-PU - Reversed,C Paired trunks below the split,1105916.1272640221
+old,DV-PU - Reversed,D/G Thin distal continuations,136.36901034413216
+old,DV-PU - Reversed,E Longitudinal branches,969057.0032348831
+old,DV-PU - Reversed,F Oblique branches near the lateral pads,827945.8538681426
+new,DV-PU,A Central descending bundle,1281175.1553442916
+new,DV-PU,B Branches flanking the bundle,1988439.7873927243
+new,DV-PU,C Paired trunks below the split,765879.3100645066
+new,DV-PU,D/G Thin distal continuations,598.0093946908981
+new,DV-PU,E Longitudinal branches,853167.1622806016
+new,DV-PU,F Oblique branches near the lateral pads,701562.8404641959
+new,DV-PU - Reversed,A Central descending bundle,1729966.0741586834
+new,DV-PU - Reversed,B Branches flanking the bundle,1926045.6616904938
+new,DV-PU - Reversed,C Paired trunks below the split,1192728.4746781362
+new,DV-PU - Reversed,D/G Thin distal continuations,162.3891394438554
+new,DV-PU - Reversed,E Longitudinal branches,1193170.7895044582
+new,DV-PU - Reversed,F Oblique branches near the lateral pads,789131.5194825459
+old,DV-I,A Central descending bundle,1915759.203123269
+old,DV-I,B Branches flanking the bundle,1770472.8454288116
+old,DV-I,C Paired trunks below the split,1122500.3050005795
+old,DV-I,D/G Thin distal continuations,1873.1451750129795
+old,DV-I,E Longitudinal branches,1137140.6270231612
+old,DV-I,F Oblique branches near the lateral pads,1561870.4099880254
+old,DV-I - Reversed,A Central descending bundle,2277826.986255527
+old,DV-I - Reversed,B Branches flanking the bundle,1722373.267673126
+old,DV-I - Reversed,C Paired trunks below the split,1815393.6485378246
+old,DV-I - Reversed,D/G Thin distal continuations,1081.1361891645322
+old,DV-I - Reversed,E Longitudinal branches,1594258.3484904312
+old,DV-I - Reversed,F Oblique branches near the lateral pads,1697331.3682705539
+new,DV-I,A Central descending bundle,1711075.8384964168
+new,DV-I,B Branches flanking the bundle,1693981.575838957
+new,DV-I,C Paired trunks below the split,1386200.870502436
+new,DV-I,D/G Thin distal continuations,1611.8924735432322
+new,DV-I,E Longitudinal branches,1560206.4122266034
+new,DV-I,F Oblique branches near the lateral pads,1486204.6540647107
+new,DV-I - Reversed,A Central descending bundle,2104208.75293977
+new,DV-I - Reversed,B Branches flanking the bundle,1645170.2298168263
+new,DV-I - Reversed,C Paired trunks below the split,2114943.920260458
+new,DV-I - Reversed,D/G Thin distal continuations,850.8517981712812
+new,DV-I - Reversed,E Longitudinal branches,2011751.5693779103
+new,DV-I - Reversed,F Oblique branches near the lateral pads,1615907.43856829
+old,DV-PI,A Central descending bundle,1743755.1875488332
+old,DV-PI,B Branches flanking the bundle,1752557.4478413037
+old,DV-PI,C Paired trunks below the split,1079016.8781038963
+old,DV-PI,D/G Thin distal continuations,1806.3622543313807
+old,DV-PI,E Longitudinal branches,1088032.3006830707
+old,DV-PI,F Oblique branches near the lateral pads,1489550.8044552722
+old,DV-PI - Reversed,A Central descending bundle,1942263.106083373
+old,DV-PI - Reversed,B Branches flanking the bundle,1697996.4179257995
+old,DV-PI - Reversed,C Paired trunks below the split,1738821.3878259556
+old,DV-PI - Reversed,D/G Thin distal continuations,1042.8762004709656
+old,DV-PI - Reversed,E Longitudinal branches,1494526.602329245
+old,DV-PI - Reversed,F Oblique branches near the lateral pads,1598867.1748357555
+new,DV-PI,A Central descending bundle,1550903.9182244649
+new,DV-PI,B Branches flanking the bundle,1664430.0288162043
+new,DV-PI,C Paired trunks below the split,1334380.414098333
+new,DV-PI,D/G Thin distal continuations,1553.9786039181154
+new,DV-PI,E Longitudinal branches,1489520.5831084186
+new,DV-PI,F Oblique branches near the lateral pads,1414260.8697032505
+new,DV-PI - Reversed,A Central descending bundle,1779152.8644073056
+new,DV-PI - Reversed,B Branches flanking the bundle,1606211.9623481105
+new,DV-PI - Reversed,C Paired trunks below the split,2028243.0662325958
+new,DV-PI - Reversed,D/G Thin distal continuations,820.4004698022078
+new,DV-PI - Reversed,E Longitudinal branches,1889593.9612233285
+new,DV-PI - Reversed,F Oblique branches near the lateral pads,1516133.5341387945
+old,DM-C,A Central descending bundle,1224656.323450451
+old,DM-C,B Branches flanking the bundle,1096755.1092767033
+old,DM-C,C Paired trunks below the split,713306.5110462289
+old,DM-C,D/G Thin distal continuations,62.936738524645605
+old,DM-C,E Longitudinal branches,622775.4707892381
+old,DM-C,F Oblique branches near the lateral pads,563283.5070584917
+old,DM-C - Reversed,A Central descending bundle,2765114.8512167563
+old,DM-C - Reversed,B Branches flanking the bundle,1057515.2726205126
+old,DM-C - Reversed,C Paired trunks below the split,558968.8464837787
+old,DM-C - Reversed,D/G Thin distal continuations,176.00331100681248
+old,DM-C - Reversed,E Longitudinal branches,956483.1167323587
+old,DM-C - Reversed,F Oblique branches near the lateral pads,729766.0937164933
+new,DM-C,A Central descending bundle,1232172.4799411802
+new,DM-C,B Branches flanking the bundle,1072275.1966742745
+new,DM-C,C Paired trunks below the split,722227.9000283224
+new,DM-C,D/G Thin distal continuations,63.05000804938253
+new,DM-C,E Longitudinal branches,638961.1633852852
+new,DM-C,F Oblique branches near the lateral pads,563008.434576577
+new,DM-C - Reversed,A Central descending bundle,2867120.8252554345
+new,DM-C - Reversed,B Branches flanking the bundle,1032080.3366799651
+new,DM-C - Reversed,C Paired trunks below the split,550303.8975927043
+new,DM-C - Reversed,D/G Thin distal continuations,183.88347128781612
+new,DM-C - Reversed,E Longitudinal branches,967183.9452421725
+new,DM-C - Reversed,F Oblique branches near the lateral pads,726320.4467316094
+old,DM-R,A Central descending bundle,627325.8932669943
+old,DM-R,B Branches flanking the bundle,1699107.379892982
+old,DM-R,C Paired trunks below the split,111340.44669567095
+old,DM-R,D/G Thin distal continuations,44.49284452553905
+old,DM-R,E Longitudinal branches,170972.6549231635
+old,DM-R,F Oblique branches near the lateral pads,368255.34204054374
+old,DM-R - Reversed,A Central descending bundle,857778.622444979
+old,DM-R - Reversed,B Branches flanking the bundle,1638073.2670055632
+old,DM-R - Reversed,C Paired trunks below the split,182610.3008218143
+old,DM-R - Reversed,D/G Thin distal continuations,14.355271529488487
+old,DM-R - Reversed,E Longitudinal branches,263809.68253031705
+old,DM-R - Reversed,F Oblique branches near the lateral pads,371674.64898578025
+new,DM-R,A Central descending bundle,652212.205633252
+new,DM-R,B Branches flanking the bundle,1628648.7506433742
+new,DM-R,C Paired trunks below the split,114053.97694587553
+new,DM-R,D/G Thin distal continuations,47.68400696659748
+new,DM-R,E Longitudinal branches,213782.02415999406
+new,DM-R,F Oblique branches near the lateral pads,341139.12257300084
+new,DM-R - Reversed,A Central descending bundle,891940.1783298587
+new,DM-R - Reversed,B Branches flanking the bundle,1558629.3850757133
+new,DM-R - Reversed,C Paired trunks below the split,191186.51810736736
+new,DM-R - Reversed,D/G Thin distal continuations,15.776880128794499
+new,DM-R - Reversed,E Longitudinal branches,305570.0901916566
+new,DM-R - Reversed,F Oblique branches near the lateral pads,336227.1816097622
+old,DO-I,A Central descending bundle,1452572.6667766548
+old,DO-I,B Branches flanking the bundle,1763128.4453805042
+old,DO-I,C Paired trunks below the split,1068463.7511295371
+old,DO-I,D/G Thin distal continuations,1833.7179661832638
+old,DO-I,E Longitudinal branches,1090221.3467506994
+old,DO-I,F Oblique branches near the lateral pads,1401880.7166280698
+old,DO-I - Reversed,A Central descending bundle,1296444.1144609125
+old,DO-I - Reversed,B Branches flanking the bundle,1731383.6501063262
+old,DO-I - Reversed,C Paired trunks below the split,1693141.238843648
+old,DO-I - Reversed,D/G Thin distal continuations,1060.1769927566515
+old,DO-I - Reversed,E Longitudinal branches,1399261.3529405838
+old,DO-I - Reversed,F Oblique branches near the lateral pads,1472517.6117136097
+new,DO-I,A Central descending bundle,1278432.4691981266
+new,DO-I,B Branches flanking the bundle,1701573.9535129494
+new,DO-I,C Paired trunks below the split,1329221.454994145
+new,DO-I,D/G Thin distal continuations,1575.829074798615
+new,DO-I,E Longitudinal branches,1454702.71021709
+new,DO-I,F Oblique branches near the lateral pads,1325860.419900005
+new,DO-I - Reversed,A Central descending bundle,1136271.3816119505
+new,DO-I - Reversed,B Branches flanking the bundle,1666941.0145078427
+new,DO-I - Reversed,C Paired trunks below the split,1985229.2867755007
+new,DO-I - Reversed,D/G Thin distal continuations,833.5547942126939
+new,DO-I - Reversed,E Longitudinal branches,1756429.1538887783
+new,DO-I - Reversed,F Oblique branches near the lateral pads,1390990.8208763353
+old,DO-C,A Central descending bundle,966699.9939464085
+old,DO-C,B Branches flanking the bundle,1174211.9287040448
+old,DO-C,C Paired trunks below the split,827899.8209872886
+old,DO-C,D/G Thin distal continuations,68.48617442185801
+old,DO-C,E Longitudinal branches,743062.1448044394
+old,DO-C,F Oblique branches near the lateral pads,614652.1360458119
+old,DO-C - Reversed,A Central descending bundle,1992806.670201833
+old,DO-C - Reversed,B Branches flanking the bundle,1149258.2897688386
+old,DO-C - Reversed,C Paired trunks below the split,612315.8344160598
+old,DO-C - Reversed,D/G Thin distal continuations,192.30585501502898
+old,DO-C - Reversed,E Longitudinal branches,932489.5035337758
+old,DO-C - Reversed,F Oblique branches near the lateral pads,714453.7905560976
+new,DO-C,A Central descending bundle,1075786.588424599
+new,DO-C,B Branches flanking the bundle,1150785.1859619936
+new,DO-C,C Paired trunks below the split,839794.8840808393
+new,DO-C,D/G Thin distal continuations,69.07737019759958
+new,DO-C,E Longitudinal branches,743326.6254564887
+new,DO-C,F Oblique branches near the lateral pads,594428.8706732887
+new,DO-C - Reversed,A Central descending bundle,2167372.9053198807
+new,DO-C - Reversed,B Branches flanking the bundle,1124681.7583776102
+new,DO-C - Reversed,C Paired trunks below the split,602650.1253888839
+new,DO-C - Reversed,D/G Thin distal continuations,201.04654430061711
+new,DO-C - Reversed,E Longitudinal branches,923390.6142286179
+new,DO-C - Reversed,F Oblique branches near the lateral pads,693482.035826996
+old,DH-C,A Central descending bundle,1049187.3992839374
+old,DH-C,B Branches flanking the bundle,1202965.5166789417
+old,DH-C,C Paired trunks below the split,119076.91282320007
+old,DH-C,D/G Thin distal continuations,10.594608878763855
+old,DH-C,E Longitudinal branches,273732.93398506707
+old,DH-C,F Oblique branches near the lateral pads,307002.3704293884
+old,DH-C - Reversed,A Central descending bundle,537487.688074841
+old,DH-C - Reversed,B Branches flanking the bundle,1216496.8222616585
+old,DH-C - Reversed,C Paired trunks below the split,58279.99754749115
+old,DH-C - Reversed,D/G Thin distal continuations,21.3702846748178
+old,DH-C - Reversed,E Longitudinal branches,132012.03411247008
+old,DH-C - Reversed,F Oblique branches near the lateral pads,243141.41542156637
+new,DH-C,A Central descending bundle,1038536.84140632
+new,DH-C,B Branches flanking the bundle,1215994.091300584
+new,DH-C,C Paired trunks below the split,122763.750082103
+new,DH-C,D/G Thin distal continuations,9.54549319247278
+new,DH-C,E Longitudinal branches,309982.2431583049
+new,DH-C,F Oblique branches near the lateral pads,311898.67237110593
+new,DH-C - Reversed,A Central descending bundle,511271.522353994
+new,DH-C - Reversed,B Branches flanking the bundle,1228927.2265177204
+new,DH-C - Reversed,C Paired trunks below the split,57895.5519091818
+new,DH-C - Reversed,D/G Thin distal continuations,20.71590359310026
+new,DH-C - Reversed,E Longitudinal branches,166344.8525702175
+new,DH-C - Reversed,F Oblique branches near the lateral pads,248556.73332157783

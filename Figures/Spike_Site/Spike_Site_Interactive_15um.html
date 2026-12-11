@@ -76,7 +76,7 @@ th { color: var(--ink-2); font-weight: 600; }
   </div>
   <section class="panel"><h2>Normal polarity</h2><div class="chart" id="chart-Normal"></div></section>
   <section class="panel"><h2>Reversed polarity</h2><div class="chart" id="chart-Reversed"></div></section>
-  <p class="note">REZ = within 3 mm of node[0] (root entry zone). DRG = inside the dorsal root ganglion swelling located on the nerve mesh, widened by one node spacing. Periphery = beyond the DRG. Hatched part of a Periphery bar = spikes at the fibre's last two nodes (cut end). DV-PU and DO-C have no reversed-polarity NEURON results yet. L3–S2 DRG positions mark where the root becomes the spinal nerve; the model shows a distinct ganglion there only at some levels.</p>
+  <p class="note">REZ = within 3 mm of node[0] (root entry zone). DRG = inside the dorsal root ganglion swelling located on the nerve mesh, widened by one node spacing. Periphery = beyond the DRG. Hatched part of a Periphery bar = spikes at the fibre's last two nodes (cut end). L3–S2 DRG positions mark where the root becomes the spinal nerve; the model shows a distinct ganglion there only at some levels.</p>
   <div class="chart"><table id="tbl"></table></div>
 </div>
 <div class="tip" id="tip" hidden></div>
@@ -85,15 +85,11 @@ th { color: var(--ink-2); font-weight: 600; }
 // [REZ, Root, DRG or DRG level (motor), Periphery, of Periphery at fibre end]
 const SETS = {
  Sensory: { n: 210, third: "DRG", data: {
-  Normal: { "DV-U":[183,2,3,22,4], "DV-PU":[182,0,2,26,5], "DV-I":[184,2,4,20,0], "DV-PI":[181,0,3,26,1],
-            "DM-C":[184,2,4,20,0], "DM-R":[177,10,7,16,1], "DO-I":[178,1,0,31,2], "DO-C":[182,1,2,25,1], "DH-C":[2,149,11,48,3] },
-  Reversed: { "DV-U":[2,127,21,60,6], "DV-PU":null, "DV-I":[4,88,17,101,13], "DV-PI":[5,50,34,121,13],
-            "DM-C":[6,165,12,27,3], "DM-R":[11,149,12,38,1], "DO-I":[7,17,46,140,15], "DO-C":null, "DH-C":[196,2,4,8,0] } } },
+  Normal: { "DV-U":[186,3,2,19,4], "DV-PU":[185,1,0,24,5], "DV-I":[186,3,3,18,0], "DV-PI":[184,1,2,23,1], "DM-C":[188,4,3,15,0], "DM-R":[177,13,8,12,1], "DO-I":[179,0,0,31,2], "DO-C":[182,0,1,27,1], "DH-C":[2,149,11,48,3] },
+  Reversed: { "DV-U":[0,95,41,74,6], "DV-PU":[3,94,38,75,6], "DV-I":[2,75,37,96,12], "DV-PI":[3,48,45,114,12], "DM-C":[5,164,13,28,3], "DM-R":[13,149,12,36,1], "DO-I":[5,3,60,142,15], "DO-C":[13,171,1,25,3], "DH-C":[196,5,3,6,0] } } },
  Motor: { n: 206, third: "DRG level (motor)", data: {
-  Normal: { "DV-U":[178,1,0,27,5], "DV-PU":[178,0,0,28,5], "DV-I":[176,1,0,29,1], "DV-PI":[175,1,0,30,1],
-            "DM-C":[178,2,0,26,0], "DM-R":[182,8,0,16,1], "DO-I":[174,1,0,31,2], "DO-C":[179,2,0,25,1], "DH-C":[2,160,0,44,2] },
-  Reversed: { "DV-U":[10,116,27,53,5], "DV-PU":null, "DV-I":[16,84,13,93,11], "DV-PI":[17,58,26,105,11],
-            "DM-C":[19,151,0,36,2], "DM-R":[13,160,0,33,1], "DO-I":[13,6,56,131,11], "DO-C":null, "DH-C":[184,6,0,16,0] } } }
+  Normal: { "DV-U":[178,0,0,28,4], "DV-PU":[178,0,0,28,5], "DV-I":[176,0,0,30,1], "DV-PI":[176,0,0,30,1], "DM-C":[178,0,0,28,0], "DM-R":[183,4,0,19,1], "DO-I":[174,0,0,32,2], "DO-C":[181,2,0,23,1], "DH-C":[2,168,0,36,2] },
+  Reversed: { "DV-U":[12,107,29,58,5], "DV-PU":[14,100,32,60,5], "DV-I":[18,82,35,71,11], "DV-PI":[19,42,46,99,11], "DM-C":[19,151,0,36,2], "DM-R":[13,160,0,33,1], "DO-I":[12,4,59,131,11], "DO-C":[16,152,0,38,3], "DH-C":[182,3,0,21,0] } } }
 };
 let MOD = "Sensory", DATA = SETS.Sensory.data, N = 210;
 const CONFIGS = ["DV-U","DV-PU","DV-I","DV-PI","DM-C","DM-R","DO-I","DO-C","DH-C"];

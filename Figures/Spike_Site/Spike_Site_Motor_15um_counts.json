@@ -2,10 +2,10 @@
  "Normal": {
   "DV-U": {
    "REZ": 178,
-   "Root": 1,
+   "Root": 0,
    "DRG level (motor)": 0,
-   "Periphery": 27,
-   "end": 5,
+   "Periphery": 28,
+   "end": 4,
    "n": 206
   },
   "DV-PU": {
@@ -18,15 +18,15 @@
   },
   "DV-I": {
    "REZ": 176,
-   "Root": 1,
+   "Root": 0,
    "DRG level (motor)": 0,
-   "Periphery": 29,
+   "Periphery": 30,
    "end": 1,
    "n": 206
   },
   "DV-PI": {
-   "REZ": 175,
-   "Root": 1,
+   "REZ": 176,
+   "Root": 0,
    "DRG level (motor)": 0,
    "Periphery": 30,
    "end": 1,
@@ -34,68 +34,75 @@
   },
   "DM-C": {
    "REZ": 178,
-   "Root": 2,
+   "Root": 0,
    "DRG level (motor)": 0,
-   "Periphery": 26,
+   "Periphery": 28,
    "end": 0,
    "n": 206
   },
   "DM-R": {
-   "REZ": 182,
-   "Root": 8,
+   "REZ": 183,
+   "Root": 4,
    "DRG level (motor)": 0,
-   "Periphery": 16,
+   "Periphery": 19,
    "end": 1,
    "n": 206
   },
   "DO-I": {
    "REZ": 174,
-   "Root": 1,
+   "Root": 0,
    "DRG level (motor)": 0,
-   "Periphery": 31,
+   "Periphery": 32,
    "end": 2,
    "n": 206
   },
   "DO-C": {
-   "REZ": 179,
+   "REZ": 181,
    "Root": 2,
    "DRG level (motor)": 0,
-   "Periphery": 25,
+   "Periphery": 23,
    "end": 1,
    "n": 206
   },
   "DH-C": {
    "REZ": 2,
-   "Root": 160,
+   "Root": 168,
    "DRG level (motor)": 0,
-   "Periphery": 44,
+   "Periphery": 36,
    "end": 2,
    "n": 206
   }
  },
  "Reversed": {
   "DV-U": {
-   "REZ": 10,
-   "Root": 116,
-   "DRG level (motor)": 27,
-   "Periphery": 53,
+   "REZ": 12,
+   "Root": 107,
+   "DRG level (motor)": 29,
+   "Periphery": 58,
    "end": 5,
    "n": 206
   },
-  "DV-PU": null,
+  "DV-PU": {
+   "REZ": 14,
+   "Root": 100,
+   "DRG level (motor)": 32,
+   "Periphery": 60,
+   "end": 5,
+   "n": 206
+  },
   "DV-I": {
-   "REZ": 16,
-   "Root": 84,
-   "DRG level (motor)": 13,
-   "Periphery": 93,
+   "REZ": 18,
+   "Root": 82,
+   "DRG level (motor)": 35,
+   "Periphery": 71,
    "end": 11,
    "n": 206
   },
   "DV-PI": {
-   "REZ": 17,
-   "Root": 58,
-   "DRG level (motor)": 26,
-   "Periphery": 105,
+   "REZ": 19,
+   "Root": 42,
+   "DRG level (motor)": 46,
+   "Periphery": 99,
    "end": 11,
    "n": 206
   },
@@ -116,19 +123,26 @@
    "n": 206
   },
   "DO-I": {
-   "REZ": 13,
-   "Root": 6,
-   "DRG level (motor)": 56,
+   "REZ": 12,
+   "Root": 4,
+   "DRG level (motor)": 59,
    "Periphery": 131,
    "end": 11,
    "n": 206
   },
-  "DO-C": null,
-  "DH-C": {
-   "REZ": 184,
-   "Root": 6,
+  "DO-C": {
+   "REZ": 16,
+   "Root": 152,
    "DRG level (motor)": 0,
-   "Periphery": 16,
+   "Periphery": 38,
+   "end": 3,
+   "n": 206
+  },
+  "DH-C": {
+   "REZ": 182,
+   "Root": 3,
+   "DRG level (motor)": 0,
+   "Periphery": 21,
    "end": 0,
    "n": 206
   }
